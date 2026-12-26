@@ -1,0 +1,477 @@
+KUP1 7 1.6 5 3045022100a2af25f507a0ae2c00d784b7845029e235bcdeec8e97f1964584e8537f28ce9c022001ce398c2f3db91c81c57cba016fe00c0935bf16a4537d2a24c47a5824c044a1
+<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kopadi</title><style>:root{--bg:#eef0ee;--card:#fff;--ink:#15191c;--mut:#5b656b;--line:#d5dad8;--acc:#28438f;--accs:#e5e9f6;--tag:#f8cb2e;--ok:#1f6b45;--oks:#dff0e6;--warn:#8a5200;--warns:#fcecd2;--bad:#a3222b;--bads:#f9e1e2;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#111416;--card:#1b2023;--ink:#eceeed;--mut:#a0aaae;--line:#323a3e;--acc:#9db2f5;--accs:#26304f;--ok:#86d3a8;--oks:#1b3528;--warn:#f0bd72;--warns:#3b2c14;--bad:#f39aa0;--bads:#42201f;color-scheme:dark}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI Variable Text","Segoe UI",Roboto,"Noto Sans",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+h1{font-size:26px;line-height:1.2;margin:0;font-weight:650}h2{font-size:18px;margin:0 0 10px;font-weight:650}
+a{color:var(--acc)}
+header{position:sticky;top:0;z-index:5;background:#15191c;color:#fff;display:flex;align-items:center;gap:6px;padding:0 20px;height:56px}
+header .logo{font-weight:700;font-size:19px;margin-right:18px;display:flex;gap:9px;align-items:center;color:#fff;text-decoration:none}
+nav{display:flex;height:100%;flex:1}
+nav a{color:#c3cacd;text-decoration:none;padding:0 14px;display:flex;align-items:center;border-bottom:3px solid transparent;border-top:3px solid transparent;white-space:nowrap}
+nav a.on{color:#fff;border-bottom-color:var(--tag)}
+.gear{color:#c3cacd;padding:10px;display:flex}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.grid>.card{margin:0;min-width:0}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px 15px;min-height:42px;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:600}.btn.d{color:var(--bad)}
+.btn:hover{border-color:var(--acc)}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}header :focus-visible{outline-color:var(--tag);outline-offset:-3px}
+input,select,textarea{width:100%;background:var(--card);border:1px solid #8b959a;border-radius:8px;padding:9px 11px;min-height:42px}
+input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--acc)}
+label{display:block;font-size:14px;color:var(--mut)}label>input,label>select,label>textarea{margin-top:4px;color:var(--ink);font-size:16px}
+.flt>:first-child{grid-column:span 2}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}.form .w{grid-column:1/-1}
+.tag{background:var(--tag);color:#17130a;font-weight:700;border-radius:6px 6px 9px 9px;padding:3px 9px;display:inline-block;max-width:15ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;font-variant-numeric:tabular-nums}
+.tag.xl{font-size:30px;padding:9px 18px;border-radius:10px 10px 16px 16px;max-width:100%;white-space:normal}
+.tag.off{background:#c4cacc}
+.pill{max-width:100%;overflow-wrap:anywhere;border-radius:14px;padding:2px 10px;font-size:14px;display:inline-block;white-space:nowrap;background:var(--bg);color:var(--mut)}
+#syst .pill{white-space:normal}.pill.ok{background:var(--oks);color:var(--ok)}.pill.warn{background:var(--warns);color:var(--warn)}.pill.bad{background:var(--bads);color:var(--bad)}.pill.acc{background:var(--accs);color:var(--acc)}
+.pm{display:none}[hidden]{display:none!important}.jl{max-height:560px;overflow-y:auto;margin-top:10px}.pk{color:var(--ink);font-size:16px;cursor:pointer}.pk>input{margin:0;flex:none}.pk>.kgi{width:104px;flex:none;text-align:right;font-weight:600}#dot{position:absolute;right:5px;top:7px;width:10px;height:10px;border-radius:50%;border:2px solid #15191c;box-sizing:content-box}.mut{color:var(--mut)}.sm{font-size:14px}.num{text-align:right;font-variant-numeric:tabular-nums}
+.sum{display:flex;flex-wrap:wrap;gap:8px 30px;margin:0 0 20px;font-size:17px}.sum b{font-size:22px;font-variant-numeric:tabular-nums}
+.li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit;width:100%;min-height:48px}
+.li:first-of-type{border-top:0}.li .g{flex:1;min-width:0}a.li:hover{background:var(--accs)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th{font-size:14px;color:var(--mut);font-weight:600;text-align:left}th,td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr[data-go]{cursor:pointer}tbody tr[data-go]:hover{background:var(--accs)}
+.flt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin:0}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+dialog{border:0;border-radius:12px;padding:0;width:min(680px,calc(100vw - 20px));background:var(--card);color:var(--ink);max-height:92vh}dialog::backdrop{background:#0009}
+dialog form{padding:20px}.foot{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}.foot .d{margin-right:auto}
+.ped{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:repeat(4,auto);gap:6px}.ped>*{border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-width:0;overflow:hidden;text-overflow:ellipsis;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:center;font-size:14px}
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#15191c;color:#fff;border:1px solid #58626a;padding:11px 18px;border-radius:9px;z-index:50;display:none;max-width:92vw}
+.big{font-size:24px!important;min-height:58px;font-weight:600}
+.empty{text-align:center;padding:50px 16px}
+.sel{position:sticky;bottom:0;background:var(--card);border:1px solid var(--acc);border-radius:10px;padding:10px 14px;margin-top:10px}
+@media(max-width:760px){header{padding:0 14px;height:52px}header .logo{flex:1}nav{position:fixed;left:0;right:0;bottom:0;height:62px;background:#15191c;z-index:6}nav a{flex:1;padding:0 2px;justify-content:center;font-size:13px;border-bottom:0}nav a.on{border-top-color:var(--tag)}main{padding:16px 12px 90px}.grid{grid-template-columns:minmax(0,1fr)}.flt{grid-template-columns:1fr 1fr}.flt>:first-child{grid-column:1/-1}.hm{display:none}.pm{display:block}.jl{max-height:none}.stick{position:fixed;left:12px;right:12px;bottom:70px;z-index:4;box-shadow:0 2px 10px #0006}main:has(.stick){padding-bottom:160px}main:has(.stick)~#toast{bottom:140px}th,td{padding:9px 5px}td .tag{max-width:9ch}td .sm{max-width:12ch;overflow-wrap:anywhere}td .pill{font-size:13px;padding:2px 7px}.card.tw{padding:4px 2px!important}.card{padding:14px}#toast{bottom:78px}.sel{bottom:68px}h1{font-size:23px}.ped{gap:4px}.ped>*{padding:6px;font-size:13px}}
+@media print{header,nav,.noprint,#toast{display:none!important}body,.card{background:#fff;color:#000;border:0}main{padding:0;max-width:none}th,td{padding:4px 6px;font-size:11px}.tag{background:none;color:#000;padding:0}}
+</style></head><body><header></header><main></main><dialog id="dlg"></dialog><div id="lists"></div><div id="toast" role="status"></div><script>'use strict';
+// ---------- data model, import, derivations (no DOM here, so it can be tested alone) ----------
+const GENES=['B3','F11','CHS','IARS'];
+const DAY=864e5;
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+let today=()=>iso(new Date());
+const addD=(s,n)=>new Date(Date.parse(s+'T00:00:00Z')+n*DAY).toISOString().slice(0,10);
+const diffD=(a,b)=>Math.round((Date.parse(a+'T00:00:00Z')-Date.parse(b+'T00:00:00Z'))/DAY);
+const emptyDB=()=>({v:1,animals:{},events:{},set:{lang:'el',gest:285,u:0}});
+let DB=emptyDB(),IX=null;
+const uid=()=>{const b=new Uint8Array(10);crypto.getRandomValues(b);return Date.now().toString(36)+[...b].map(x=>x.toString(36)).join('')};
+const A=id=>{const a=DB.animals[id];return a&&!a.del?a:null};
+function index(){
+  if(IX)return IX;
+  const ev={},prog={},born={};
+  for(const e of Object.values(DB.events))if(!e.del)(ev[e.a]=ev[e.a]||[]).push(e);
+  for(const l of Object.values(ev))l.sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:(y.u||0)-(x.u||0));
+  const list=Object.values(DB.animals).filter(a=>!a.del);
+  for(const a of list){
+    for(const p of new Set([a.sire,a.dam,a.bdam]))if(p)(prog[p]=prog[p]||[]).push(a);
+    const b=a.bdam||a.dam;if(b)(born[b]=born[b]||[]).push(a);
+  }
+  return IX={ev,prog,born,list,kin:{}};
+}
+const evs=(id,k)=>(index().ev[id]||[]).filter(e=>!k||e.k===k);
+const dueOf=(m,d)=>addD(d,(+DB.set.gest||285)-(m==='ET'?7:0));
+function lastCalving(a){let m=a.lc||'';for(const c of index().born[a.id]||[])if(c.birth&&c.birth>m)m=c.birth;return m}
+// open | bred | preg, worked out from the records since the last calving
+function repro(a){
+  if(a.sex!=='F')return null;
+  const lc=lastCalving(a),br=evs(a.id,'breed').filter(e=>e.d>lc&&!e.fail),pg=evs(a.id,'preg').filter(e=>e.d>lc);
+  const b=br[0],p=pg[0];
+  if(p&&(!b||b.d<=p.d)){
+    if(p.res==='open')return{s:'open',lc,p};
+    const src=br.find(e=>e.d<=p.d);
+    return{s:'preg',lc,p,b:src,due:p.due||(src&&(src.due||dueOf(src.m,src.d)))||''};
+  }
+  if(b)return{s:'bred',lc,b,due:b.due||dueOf(b.m,b.d)};
+  return{s:'open',lc};
+}
+const lastW=a=>evs(a.id,'weight').find(e=>+e.kg);
+function adg(a){const w=evs(a.id,'weight').filter(e=>+e.kg);if(w.length<2)return null;const n=diffD(w[0].d,w[w.length-1].d);return n>0?(w[0].kg-w[w.length-1].kg)/n:null}
+function withdrawal(a){let m='';for(const e of evs(a.id,'treat'))if(e.until&&e.until>=today()&&e.until>m)m=e.until;return m}
+// ---- pedigree maths ----
+function gen(id,seen){const a=A(id);if(!a||(seen&&seen.has(id)))return 0;const s=new Set(seen);s.add(id);return 1+Math.max(gen(a.sire,s),gen(a.dam,s))}
+function kin(x,y,depth=0){
+  if(!A(x)||!A(y)||depth>40)return 0;
+  const k=x<y?x+'|'+y:y+'|'+x,c=index().kin;if(k in c)return c[k];
+  let r;if(x===y)r=.5*(1+kin(A(x).sire,A(x).dam,depth+1));
+  else{if(gen(x)<gen(y))[x,y]=[y,x];const a=A(x);r=.5*(kin(a.sire,y,depth+1)+kin(a.dam,y,depth+1))}
+  return c[k]=r;
+}
+function mating(f,m){return{coi:kin(f.id,m.id),genes:GENES.map(g=>{const x=(f.genes||{})[g]||'',y=(m.genes||{})[g]||'';
+  const n={F:0,C:1,A:2};if(!x||!y)return{g,x,y,r:((x&&x!=='F')||(y&&y!=='F'))?'part':'unk'};
+  const pa=n[x]/2*n[y]/2;return{g,x,y,r:pa>0?'risk':(n[x]||n[y])?'carry':'clear',pa}})}}
+// ---------- writes: every record carries u (last change) so devices can merge ----------
+let onChange=()=>{};
+function put(t,o){o.u=Math.max(Date.now(),((DB[t][o.id]||{}).u||0)+1);DB[t][o.id]=o;IX=null;onChange();return o}
+function drop(t,id){const o=DB[t][id];if(o)put(t,{id,del:1})}
+function merge(inc){
+  let add=0,upd=0;if(!inc||!inc.animals||!inc.events)throw Error('format');
+  for(const t of['animals','events'])for(const[id,o]of Object.entries(inc[t])){
+    const c=DB[t][id];if(!c){DB[t][id]=o;if(!o.del)add++}else if((o.u||0)>(c.u||0)){DB[t][id]=o;upd++}}
+  if(inc.set&&(inc.set.u||0)>(DB.set.u||0))DB.set={...inc.set,lang:DB.set.lang};
+  IX=null;onChange();return{add,upd};
+}
+// ---------- sync: devices compare (id -> last change) and swap only what differs ----------
+function dbHash(){let h1=0xdeadbeef,h2=0x41c6ce57;const add=x=>{for(let i=0;i<x.length;i++){const c=x.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}};
+  for(const t of['animals','events'])for(const id of Object.keys(DB[t]).sort())add(id+':'+(DB[t][id].u||0)+';');add('s'+(DB.set.u||0));return(h1>>>0).toString(36)+'-'+(h2>>>0).toString(36)}
+const dbIndex=()=>{const o={su:DB.set.u||0};for(const t of['animals','events']){o[t]={};for(const id in DB[t])o[t][id]=DB[t][id].u||0}return o};
+function diffFor(ix){const send={animals:{},events:{}},want={animals:[],events:[]};
+  for(const t of['animals','events']){for(const id in DB[t]){const c=ix[t][id];if(c===undefined||(DB[t][id].u||0)>c)send[t][id]=DB[t][id]}
+    for(const id in ix[t]){const c=DB[t][id];if(!c||ix[t][id]>(c.u||0))want[t].push(id)}}
+  if((DB.set.u||0)>ix.su)send.set=DB.set;want.set=ix.su>(DB.set.u||0);return{send,want}}
+const pickRecs=w=>{const o={animals:{},events:{}};for(const t of['animals','events'])for(const id of w[t])if(DB[t][id])o[t][id]=DB[t][id];if(w.set)o.set=DB.set;return o};
+function serveOp(q){if(q.op==='hash')return{same:q.h===dbHash()};if(q.op==='index')return diffFor(q.ix);if(q.op==='push')return{done:merge(q.data)};return{err:'op'}}
+async function clientSync(call){const h=await call({op:'hash',h:dbHash()});if(h.same)return{add:0,upd:0,sent:0};
+  const d=await call({op:'index',ix:dbIndex()}),out=pickRecs(d.want),got=merge(d.send);const sent=Object.keys(out.animals).length+Object.keys(out.events).length;
+  if(sent||out.set)await call({op:'push',data:out});return{...got,sent}}
+// ---------- zip + csv ----------
+async function unzip(buf){
+  const v=new DataView(buf),out={};let e=buf.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error('zip');
+  let p=v.getUint32(e+16,true);const n=v.getUint16(e+10,true);
+  for(let i=0;i<n;i++){
+    const m=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true);
+    const name=new TextDecoder().decode(new Uint8Array(buf,p+46,nl));
+    const st=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true),d=new Uint8Array(buf,st,cs);
+    if(name.endsWith('.csv'))out[name.split('/').pop()]=m===0?new TextDecoder().decode(d):await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+    p+=46+nl+xl+cl;
+  }return out;
+}
+function csv(t){
+  if(!t)return[];t=t.replace(/^\uFEFF/,'');const R=[];let r=[],c='',q=false;
+  for(let i=0;i<t.length;i++){const h=t[i];if(q){if(h==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=h}
+    else if(h==='"')q=true;else if(h===','){r.push(c);c=''}else if(h==='\n'){r.push(c);R.push(r);r=[];c=''}else if(h!=='\r')c+=h}
+  if(c||r.length){r.push(c);R.push(r)}const H=R.shift()||[];return R.filter(x=>x.length===H.length).map(x=>Object.fromEntries(H.map((h,i)=>[h,x[i].trim()])));
+}
+function importCM(F){
+  const an=csv(F['animals.csv']);if(!an.length)throw Error('no animals.csv');
+  const nm=f=>Object.fromEntries(csv(F[f]).map(b=>[b.id,b.name])),B=nm('breeds.csv'),C=nm('categories.csv');
+  const T=s=>{const m=/^(\S+) (\S+) ([+-]\d\d)(\d\d)$/.exec(s||'');return m?Date.parse(m[1]+'T'+m[2]+m[3]+':'+m[4])||1:1};
+  const id=x=>x&&x!=='0'?'cm'+x:'',res={animals:0,events:0,updated:0};
+  const cf={};for(const x of csv(F['animal_custom_fields.csv']))if(x.value)(cf[x.animal_id]=cf[x.animal_id]||[]).push(x.name+': '+x.value);
+  const up=(t,o)=>{for(const k in o)if(o[k]===''||o[k]==null)delete o[k];const c=DB[t][o.id];if(!c){DB[t][o.id]=o;res[t]++}else if(o.u>(c.u||0)){DB[t][o.id]=c.del?c:{...c,...o,u:o.u+1};res.updated++}};
+  for(const x of an)up('animals',{id:id(x.id),u:T(x.updated_at),tag:x.ear_tag,name:x.name,eid:x.electronic_id,reg:x.reg_num,cls:{Cow:'cow',Bull:'bull',Calf:'calf'}[x.animal_type],
+    sex:x.sex==='Heifer'||x.sex==='Cow'||x.animal_type==='Cow'?'F':x.sex==='Steer'?'S':x.sex==='Bull'||x.animal_type==='Bull'?'M':'',
+    breed:B[x.breed_id],cat:C[x.category_id],st:{Active:'active',Dead:'dead',Sold:'sold',Reference:'ref'}[x.status]||'active',
+    sire:id(x.sire_animal_id),dam:id(x.real_dam_animal_id||x.dam_animal_id),bdam:id(x.dam_animal_id),birth:x.birth_date,bw:x.birth_weight,wean:x.weaning_date,con:x.conception_method,
+    horn:{Dehorned:'dehorned',Horned:'horned',Polled:'polled'}[x.horn_status],pdate:x.purchase_date,exit:x.death_date||x.sale_date,cause:x.cause_of_death||x.reason_for_sale,lc:x.last_calving_date,
+    inb:x.inbreeding_coefficient,notes:[x.comments,...(cf[x.id]||[]).filter(s=>!x.comments||!s.includes(x.comments))].filter(Boolean).join('\n')});
+  const E=(p,x,k,d,o)=>d&&up('events',{id:p+x.id,a:id(x.animal_id),k,d,u:T(x.updated_at),note:x.comments,...o});
+  for(const x of csv(F['breedings.csv']))E('cb',x,'breed',x.breeding_date,{m:x.breeding_method,bull:id(x.bull_animal_id),end:x.breeding_end_date,due:x.estimated_calving_date,tech:x.technician,side:{Left:'L',Right:'R'}[x.embryo_cl_side],fail:x.archive_code==='P'||x.archive_code==='U'?1:''});
+  for(const x of csv(F['pregnancy_checks.csv']))E('cp',x,'preg',x.check_date,{res:x.result==='Pregnant'?'preg':'open',how:x.check_method,due:x.expected_due_date});
+  for(const x of csv(F['measurements.csv']))if(+x.weight)E('cw',x,'weight',x.measure_date,{kg:+x.weight});
+  for(const x of csv(F['treatments.csv']))E('ct',x,'treat',x.treatment_date,{med:x.medication,dose:x.dosage||x.dose,until:x.withdrawal_date});
+  for(const x of csv(F['heats.csv']))E('ch',x,'heat',x.heat_date);
+  for(const x of csv(F['flushes.csv']))E('cf',x,'flush',x.flush_date,{bull:id(x.sire_animal_id)});
+  for(const x of csv(F['animal_notes.csv']))E('cn',x,'note',x.note_date,{note:x.details||x.note_details||x.note||x.comments});
+  IX=null;onChange();return res;
+}
+const toCSV=rows=>'\uFEFF'+rows.map(r=>r.map(c=>{c=c==null?'':String(c);if(/^[=+\-@]/.test(c)&&isNaN(c))c="'"+c;return/[",;\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(';')).join('\r\n');
+if(typeof module!=='undefined')module.exports={dbHash,serveOp,clientSync,emptyDB,importCM,csv,unzip,merge,repro,kin,mating,adg,index,put,drop,get DB(){return DB},set DB(v){DB=v;IX=null},setToday(s){today=()=>s}};
+</script><script>'use strict';
+const UIB=7;const UIV='1.6';
+// ---------- words ----------
+const W={
+ver:['Έκδοση και ενημερώσεις','Version and updates'],verh:['Οι ενημερώσεις έρχονται μόνες τους από το Mac με τον συγχρονισμό.','Updates arrive by themselves from the Mac through sync.'],verm:['Το Mac ελέγχει μόνο του για νέες εκδόσεις, τις δοκιμάζει πρώτο και μετά τις δίνει στις άλλες συσκευές. Δεν χρειάζεται να κάνετε κάτι.','The Mac checks for new versions by itself, tries them first, then passes them to your other devices. There is nothing for you to do.'],updck:['Τελευταίος έλεγχος','Last check'],updno:['Ο έλεγχος για νέες εκδόσεις δεν έγινε. Θα ξαναδοκιμάσει μόνο του.','Could not check for new versions. It will try again by itself.'],updchk:['Έλεγχος τώρα','Check now'],
+updf:['Άνοιγμα αρχείου ενημέρωσης','Open update file'],updr:['Έτοιμη νέα έκδοση','New version ready'],updn2:['Εφαρμογή τώρα','Apply now'],updd:['Ενημερώθηκε στην έκδοση','Updated to version'],updsh:['Η νέα έκδοση χρειάζεται εγκατάσταση με το χέρι σε αυτή τη συσκευή.','The new version needs a manual install on this device.'],updbad:['Το αρχείο ενημέρωσης απορρίφθηκε','The update file was rejected'],updold:['Έχετε ήδη αυτή την έκδοση ή νεότερη.','You already have this version or a newer one.'],
+pw:['Μετά από διακοπή ρεύματος','After a power cut'],pwh:['Για να ξαναρχίζει ο server χωρίς να πληκτρολογεί κανείς κωδικό, πρέπει να είναι όλα πράσινα.','For the server to come back with nobody typing a password, everything here must be green.'],pwr:['Το Mac ανάβει μόνο του όταν επανέρχεται το ρεύμα','The Mac turns on by itself when power returns'],pwf:['Το FileVault είναι κλειστό','FileVault is off'],pwa:['Αυτόματη σύνδεση χρήστη','Automatic user login'],pwk:['Το Kopadi ανοίγει στην εκκίνηση','Kopadi opens at startup'],pwt:['Το Tailscale είναι συνδεδεμένο τώρα','Tailscale is connected now'],
+pwy:['Ναι','Yes'],pwn:['Όχι','No'],pwq:['Άγνωστο','Unknown'],openset:['Άνοιγμα ρυθμίσεων','Open settings'],pwl:['Κλείδωμα της οθόνης μετά την αυτόματη σύνδεση','Lock the screen after automatic login'],pwlh:['Ο server δουλεύει, αλλά η οθόνη σβήνει και ζητά κωδικό. Χρειάζεται στο Lock Screen: Require password → Immediately.','The server runs, but the display turns off and asks for the password. In Lock Screen, set Require password to Immediately.'],pwrisk:['Με αυτόματη σύνδεση, όποιος έχει το Mac στα χέρια του μπορεί να φτάσει στα δεδομένα του.','With automatic login, anyone holding the Mac can reach its data.'],recheck:['Νέος έλεγχος','Check again'],
+pub:['Πρόσβαση από παντού','Access from anywhere'],pubh:['Το κινητό συγχρονίζεται και με δεδομένα κινητής, χωρίς Tailscale στο κινητό. Η διεύθυνση συγχρονισμού γίνεται προσβάσιμη από το internet, κλειδωμένη με τον κωδικό σύνδεσης.','The phone also syncs over mobile data, with no Tailscale on the phone. The sync address becomes reachable from the internet, locked with the connection code.'],
+pubon:['Ενεργοποίηση','Turn on'],puboff:['Απενεργοποίηση','Turn off'],pubaddr:['Διεύθυνση internet','Internet address'],pubok:['Λειτουργεί','Working'],pubtest:['Έλεγχος','Test'],pubstart:['Ενεργοποίηση…','Turning on…'],pubapp:['Εγκρίνετε το Funnel στη σελίδα του Tailscale που άνοιξε. Μετά συνεχίζει μόνο του.','Approve Funnel on the Tailscale page that opened. It then continues by itself.'],pubdns:['Δεν απαντά ακόμα. Την πρώτη φορά μπορεί να πάρει έως 10 λεπτά.','Not answering yet. The first time can take up to 10 minutes.'],
+pubnf:['Δεν βρέθηκε το Tailscale σε αυτό το Mac.','Tailscale was not found on this Mac.'],pubst:['Το Tailscale δεν είναι συνδεδεμένο. Ανοίξτε το και συνδεθείτε.','Tailscale is not connected. Open it and sign in.'],pubpo:['Οι θύρες του Funnel χρησιμοποιούνται ήδη από άλλη υπηρεσία.','The Funnel ports are already used by another service.'],pubto:['Δεν έγινε έγκριση. Δοκιμάστε ξανά.','It was not approved. Try again.'],
+sync:['Συγχρονισμός','Sync'],mksrv:['Κάνε αυτό το Mac server','Make this Mac the server'],mksrvh:['Ο server κρατά την κεντρική βάση. Οι άλλες συσκευές συνδέονται σε αυτόν και ενημερώνονται μόνες τους.','The server keeps the central herd. Your other devices connect to it and update by themselves.'],
+srvon:['Αυτό το Mac είναι ο server','This Mac is the server'],srvh:['Στο Windows και στο κινητό ανοίξτε Ρυθμίσεις → Συγχρονισμός και γράψτε αυτά τα δύο:','On Windows and the phone open Settings → Sync and enter these two:'],addr:['Διεύθυνση server','Server address'],scode:['Κωδικός σύνδεσης','Connection code'],or:['ή','or'],srverr:['Ο server δεν ξεκίνησε','The server did not start'],
+srvclose:['Κλείνοντας το παράθυρο ο server συνεχίζει. Σταματά μόνο με Quit (⌘Q).','Closing the window keeps the server running. Only Quit (⌘Q) stops it.'],login:['Να ανοίγει μόνο του όταν ξεκινά το Mac','Open by itself when the Mac starts'],newcode:['Νέος κωδικός','New code'],newcodeq:['Οι συσκευές θα αποσυνδεθούν. Σίγουρα;','Devices will be disconnected. Sure?'],stopsrv:['Διακοπή server','Stop server'],
+seen:['Τελευταία σύνδεση συσκευής','Last device connection'],never:['Καμία ακόμα','None yet'],connect:['Σύνδεση','Connect'],connh:['Γράψτε τη διεύθυνση και τον κωδικό που δείχνει το Kopadi στο Mac.','Enter the address and code shown by Kopadi on the Mac.'],conned:['Συνδεδεμένο','Connected'],lasts:['Τελευταίος συγχρονισμός','Last sync'],syncnow:['Συγχρονισμός τώρα','Sync now'],disc:['Αποσύνδεση','Disconnect'],
+offl:['Ο server δεν απαντά. Συνεχίστε κανονικά· θα συγχρονιστεί μόλις βρεθεί.','The server is not answering. Keep working; it will sync when it is reachable.'],badcode:['Λάθος κωδικός σύνδεσης','Wrong connection code'],clock:['Η ώρα αυτής της συσκευής διαφέρει από του server. Βάλτε αυτόματη ώρα.','This device’s clock differs from the server. Turn on automatic time.'],syncfail:['Ο συγχρονισμός απέτυχε','Sync failed'],
+gd:['Ημερήσιο αντίγραφο στο Google Drive','Daily backup to Google Drive'],gdh:['Κάθε βράδυ στις 21:00 γράφεται νέο αρχείο με την ημερομηνία. Τα παλιά δεν αλλάζουν και δεν σβήνονται.','Every evening at 21:00 a new dated file is written. Older files are never changed or deleted.'],folder:['Φάκελος','Folder'],nofolder:['Δεν βρέθηκε το Google Drive σε αυτό το Mac. Εγκαταστήστε το Google Drive for desktop ή επιλέξτε φάκελο.','Google Drive was not found on this Mac. Install Google Drive for desktop, or choose a folder.'],choose:['Επιλογή φακέλου','Choose folder'],bknow:['Αντίγραφο τώρα','Back up now'],lastbk:['Τελευταίο αντίγραφο','Last backup'],nfiles:['Αρχεία στον φάκελο','Files in folder'],bkfail:['Το αντίγραφο απέτυχε','The backup failed'],
+bulkw:['Γράψτε το βάρος δίπλα σε κάθε ζώο και καταγράψτε τα όλα μαζί.','Type each animal’s weight beside it, then record them all at once.'],samekg:['Ίδιο βάρος για όσα τσεκάρετε (προαιρετικό)','Same weight for ticked animals (optional)'],nokg:['Λείπει βάρος στο','No weight for'],
+barn:['Στάβλος','Barn'],box:['Box','Box'],b1:['Στάβλος 1','Barn 1'],b2:['Στάβλος 2','Barn 2'],b3:['Στάβλος 3','Barn 3'],bbig:['Μεγάλος στάβλος','Big barn'],bigs:['Μεγάλος','Big'],nobarn:['Χωρίς στάβλο','No barn'],loc:['Θέση','Location'],evmove:['Αλλαγή στάβλου','Move barn'],embryo:['Ποιο έμβρυο','Which embryo'],esire:['Πατέρας εμβρύου','Embryo sire'],
+one:['Ένα ένα','One by one'],bulk:['Μαζικά','Many at once'],bulkh:['Συμπληρώστε την ενέργεια, επιλέξτε ζώα και καταγράψτε τη μία φορά για όλα.','Fill in the action, tick the animals and record it once for all of them.'],pickan:['Επιλογή ζώων','Choose animals'],allshown:['Επιλογή όλων στη λίστα','Select all in the list'],clr:['Καθαρισμός','Clear'],recn:['Καταγραφή σε','Record for'],an:['ζώα','animals'],an1:['ζώο','animal'],nosel:['Επιλέξτε τουλάχιστον ένα ζώο','Choose at least one animal'],needemb:['Γράψτε ποιο έμβρυο','Enter which embryo'],needbarn:['Επιλέξτε στάβλο','Choose a barn'],neednote:['Γράψτε τη σημείωση','Enter the note'],onlyf:['Μόνο για θηλυκά','Females only'],
+plopen:['Κενές','Open'],plbred:['Γονιμοποιημένες','Bred'],plpreg:['Έγκυες','Pregnant'],
+today:['Σήμερα','Today'],herd:['Κοπάδι','Herd'],breeding:['Αναπαραγωγή','Breeding'],work:['Εργασία','Work'],reports:['Αναφορές','Reports'],settings:['Ρυθμίσεις','Settings'],
+cow:['Αγελάδα','Cow'],bull:['Ταύρος','Bull'],calf:['Μοσχάρι','Calf'],cows:['αγελάδες','cows'],bulls:['ταύροι','bulls'],calves:['μοσχάρια','calves'],
+active:['Ενεργό','Active'],sold:['Πουλήθηκε','Sold'],dead:['Νεκρό / σφαγή','Dead / slaughtered'],ref:['Αναφοράς','Reference'],
+open:['Κενή','Open'],bred:['Γονιμοποιημένη','Bred'],preg:['Έγκυος','Pregnant'],F:['Θηλυκό','Female'],M:['Αρσενικό','Male'],S:['Ευνουχισμένο','Steer'],
+tag:['Ενώτιο','Ear tag'],name:['Όνομα','Name'],eid:['Ηλεκτρονικό ενώτιο (EID)','Electronic tag (EID)'],reg:['Αρ. AWA','AWA number'],type:['Τύπος','Type'],sex:['Φύλο','Sex'],breed:['Φυλή','Breed'],cat:['Κατηγορία','Category'],st:['Κατάσταση','Status'],
+sire:['Πατέρας','Sire'],dam:['Μητέρα (γενετική)','Dam (genetic)'],bdam:['Μητέρα που γέννησε','Birth dam / recipient'],birth:['Γέννηση','Born'],bw:['Βάρος γέννησης (kg)','Birth weight (kg)'],wean:['Απογαλακτισμός','Weaned'],con:['Σύλληψη','Conceived by'],horn:['Κέρατα','Horns'],
+dehorned:['Αποκερατωμένο','Dehorned'],horned:['Με κέρατα','Horned'],polled:['Άκερο','Polled'],pdate:['Ημ. αγοράς','Bought on'],exit:['Ημ. εξόδου','Left herd on'],cause:['Αιτία εξόδου','Reason'],wcc:['WCC %','WCC %'],inb:['Γονιδ. ομομιξία %','Genomic inbreeding %'],notes:['Σημειώσεις','Notes'],age:['Ηλικία','Age'],
+gF:['Ελεύθερο','Free'],gC:['Φορέας','Carrier'],gA:['Προσβεβλημένο','Affected'],g:['Χωρίς τεστ','Not tested'],
+AI:['Τεχνητή (AI)','AI'],NS:['Φυσική οχεία','Natural'],ET:['Εμβρυομεταφορά','Embryo transfer'],
+evbreed:['Γονιμοποίηση','Breeding'],evpreg:['Έλεγχος εγκυμοσύνης','Pregnancy check'],evweight:['Ζύγισμα','Weight'],evtreat:['Θεραπεία / εμβόλιο','Treatment / vaccine'],evheat:['Οίστρος','Heat'],evflush:['Έκπλυση εμβρύων','Embryo flush'],evnote:['Σημείωση','Note'],calving:['Γέννα','Calving'],
+date:['Ημερομηνία','Date'],method:['Μέθοδος','Method'],bullf:['Ταύρος','Bull'],donor:['Δότρια','Donor'],due:['Αναμενόμενη γέννα','Due'],tech:['Τεχνικός','Technician'],side:['Ωχρό σωμάτιο','CL side'],L:['Αριστερά','Left'],R:['Δεξιά','Right'],fail:['Απέτυχε','Failed'],res:['Αποτέλεσμα','Result'],how:['Τρόπος ελέγχου','Check method'],kg:['Βάρος (kg)','Weight (kg)'],med:['Φάρμακο','Medicine'],dose:['Δόση','Dose'],until:['Αναμονή σφαγής έως','Withdrawal until'],note:['Σχόλιο','Comment'],
+save:['Αποθήκευση','Save'],cancel:['Άκυρο','Cancel'],del:['Διαγραφή','Delete'],edit:['Επεξεργασία','Edit'],add:['Νέο ζώο','Add animal'],record:['Καταγραφή','Record'],all:['Όλα','All'],search:['Αναζήτηση: ενώτιο, όνομα, EID, AWA','Search tag, name, EID, AWA'],
+saved:['Αποθηκεύτηκε','Saved'],deleted:['Διαγράφηκε','Deleted'],none:['Καμία εγγραφή','Nothing recorded'],unknown:['Άγνωστο','Unknown'],
+soon:['Γέννες τις επόμενες 60 ημέρες','Calvings in the next 60 days'],overdue:['Πέρασε η ημερομηνία γέννας','Past the due date'],overdueh:['Καταγράψτε τη γέννα ή σημειώστε την αγελάδα κενή.','Record the calving, or mark the cow open.'],check:['Για έλεγχο εγκυμοσύνης','Ready for a pregnancy check'],wd:['Σε αναμονή φαρμάκου','In withdrawal'],fix:['Στοιχεία για διόρθωση','Records to fix'],
+dup:['Ίδιο ενώτιο σε ενεργά ζώα','Same tag on active animals'],nob:['Χωρίς ημερομηνία γέννησης','No birth date'],nobr:['Χωρίς φυλή','No breed'],old:['«Μοσχάρια» πάνω από 12 μηνών','“Calves” over 12 months old'],nosex:['Χωρίς φύλο','No sex'],
+days:['ημ.','d'],late:['ημ. πριν','d ago'],ind:['σε','in'],allok:['Τίποτα δεν εκκρεμεί.','Nothing waiting.'],
+genes:['Γενετικά','Genetics'],pedigree:['Γενεαλογία','Pedigree'],history:['Ιστορικό','History'],progeny:['Απόγονοι','Progeny'],details:['Στοιχεία','Details'],weights:['Βάρη','Weights'],adg:['Μέση ημερήσια αύξηση','Average daily gain'],coi:['Ομομιξία από γενεαλογία','Pedigree inbreeding'],
+mate:['Έλεγχος ζευγαρώματος','Mating check'],matefem:['Αγελάδα ή δότρια','Cow or donor'],mateh:['Υπολογίζεται μόνο από τους προγόνους και τα τεστ που έχουν καταγραφεί.','Uses only the ancestors and test results on record.'],matecoi:['Αναμενόμενη ομομιξία μοσχαριού','Expected calf inbreeding'],
+risk:['Κίνδυνος προσβεβλημένου','Risk of affected calf'],carry:['Πιθανός φορέας, όχι προσβεβλημένο','May carry, not be affected'],clear:['Ελεύθερο','Clear'],unk:['Λείπει τεστ','Test missing'],part:['Φορέας × χωρίς τεστ','Carrier × untested'],
+workh:['Διαλέξτε εργασία, μετά σκανάρετε ή γράψτε ενώτιο για κάθε ζώο.','Pick the job, then scan or type a tag for each animal.'],scan:['Ενώτιο ή EID','Tag or EID'],next:['Καταγραφή','Record'],done:['Σε αυτή τη συνεδρία','This session'],undo:['Αναίρεση','Undo'],nf:['Δεν βρέθηκε ζώο','No animal found'],many:['Πολλά ζώα με αυτό το ενώτιο. Διαλέξτε:','Several animals match. Pick one:'],needkg:['Γράψτε το βάρος','Enter the weight'],needmed:['Γράψτε το φάρμακο','Enter the medicine'],
+inv:['Απογραφή κοπαδιού','Herd inventory'],rcalv:['Γέννες','Calvings'],rfem:['Θηλυκά και αναπαραγωγή','Females and breeding'],rwt:['Βάρη και αύξηση','Weights and gain'],rtr:['Θεραπείες','Treatments'],rex:['Έξοδοι ζώων','Animals that left'],csv:['Εξαγωγή για Excel','Export for Excel'],print:['Εκτύπωση','Print'],rows:['γραμμές','rows'],from:['Από','From'],to:['Έως','To'],
+sel:['επιλεγμένα','selected'],calved:['Τελευταία γέννα','Last calving'],last:['Τελευταίο βάρος','Last weight'],medl:['Βάρος / φάρμακο','Weight / medicine'],
+welcome:['Φέρτε το κοπάδι σας','Bring in your herd'],welcomeh:['Επιλέξτε το αρχείο zip που κατεβάσατε από το CattleMax. Όλα μένουν σε αυτή τη συσκευή.','Choose the zip you exported from CattleMax. Everything stays on this device.'],imp:['Εισαγωγή zip CattleMax','Import CattleMax zip'],empty:['Ξεκινήστε με κενό κοπάδι','Start with an empty herd'],
+bk:['Αντίγραφο και μεταφορά','Backup and transfer'],bkh:['Αποθηκεύστε αρχείο εδώ και ανοίξτε το στην άλλη συσκευή. Τα δεδομένα ενώνονται: κρατιέται η νεότερη αλλαγή κάθε εγγραφής.','Save a file here and open it on your other device. The two herds are merged, keeping the newest change to each record.'],bks:['Αποθήκευση αντιγράφου','Save backup'],bko:['Άνοιγμα αντιγράφου','Open backup'],cmh:['Μπορείτε να το ξανακάνετε όσο χρησιμοποιείτε και τα δύο. Δεν δημιουργούνται διπλά ζώα.','You can repeat this while you use both. It does not create duplicates.'],lang:['Γλώσσα','Language'],gest:['Ημέρες κυοφορίας','Gestation days'],gesth:['Η εμβρυομεταφορά υπολογίζεται 7 ημέρες λιγότερο.','Embryo transfers are counted as 7 days less.'],
+badf:['Το αρχείο δεν διαβάστηκε. Χρειάζεται το αρχικό zip του CattleMax ή αντίγραφο του Kopadi.','That file could not be read. It needs the original CattleMax zip or a Kopadi backup.'],imported:['Νέα ζώα','New animals'],evn:['εγγραφές','records'],updn:['ενημερώθηκαν','updated'],savefail:['Η αποθήκευση απέτυχε. Κρατήστε αντίγραφο τώρα.','Saving failed. Make a backup now.'],delq:['Να διαγραφεί οριστικά;','Delete this permanently?'],
+markopen:['Σημείωση ως κενή','Mark open'],calftag:['Ενώτιο μοσχαριού','Calf ear tag'],needtag:['Γράψτε ενώτιο ή όνομα','Enter a tag or name'],pickbull:['Διαλέξτε από τη λίστα ή αφήστε κενό','Pick from the list or leave blank'],back:['Πίσω','Back'],m:['μ','m'],y:['ε','y'],alive:['ενεργά ζώα','active animals'],showing:['ζώα','animals']};
+const t=k=>{const w=W[k];return w?w[DB.set.lang==='en'?1:0]:k==null?'':k};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const dt=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
+const nn=(x,d=0)=>x==null||x===''||isNaN(x)?'':Number(x).toLocaleString(DB.set.lang==='en'?'en-GB':'el-GR',{maximumFractionDigits:d,minimumFractionDigits:d});
+const label=a=>a?(a.tag||a.name||a.reg||'?'):'';
+const full=a=>a?[...new Set([a.tag,a.name].filter(Boolean))].join(' · ')||a.reg||'?':'';
+const chip=(a,x='')=>`<span class="tag ${x} ${a.st!=='active'?'off':''}" title="${esc(full(a))}">${esc(label(a))}</span>`;
+const BARNS=['1','2','3','big'];
+const boxesOf=b=>!b?[]:b==='big'?[1,2,3,4,5,6,7,8].flatMap(n=>[n+'a',n+'b']):['1','2','3','4','5','6'];
+const locOf=a=>{const e=evs(a.id,'move')[0];return e?{barn:e.barn||'',box:e.box||''}:{barn:'',box:''}};
+const locTxt=l=>l.barn?(l.barn==='big'?t('bigs'):t('b'+l.barn))+(l.box?' · box '+l.box.toUpperCase():''):'';
+const boxOpts=(b,v)=>opt(boxesOf(b).map(x=>[x,x.toUpperCase()]),v,'–');
+const locF=l=>fld('barn',{opt:BARNS.map(b=>[b,t('b'+b)]),blank:'–'},l.barn)+`<label>${t('box')}<select name="box" ${l.barn?'':'disabled'}>${boxOpts(l.barn,l.box)}</select></label>`;
+function setLoc(id,barn,box,d){const c=locOf(A(id));if((barn||'')===c.barn&&(box||'')===c.box)return;put('events',{id:uid(),a:id,k:'move',d:d||today(),barn:barn||'',box:box||''})}
+const ageM=(a,at)=>a.birth?Math.floor(diffD(at||(a.st==='active'?today():a.exit||today()),a.birth)/30.44):null;
+const age=a=>{const m=ageM(a);return m==null?'':m<24?m+' '+t('m'):Math.floor(m/12)+' '+t('y')+(m%12?' '+m%12+' '+t('m'):'')};
+const reproPill=r=>r?`<span class="pill ${r.s==='preg'?'ok':r.s==='bred'?'acc':''}">${t(r.s)}</span>`:'';
+let toastT;function toast(s){const e=$('#toast');e.textContent=s;e.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>e.style.display='none',3200)}
+const cmp=(a,b)=>String(label(a)).localeCompare(String(label(b)),'el',{numeric:true});
+const actives=()=>index().list.filter(a=>a.st==='active').sort(cmp);
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+// ---------- storage: phone bridge, Windows bridge, or plain browser ----------
+const Host={
+  async load(){if(window.KAndroid)return KAndroid.load();if(window.kLoad)return kLoad();return localStorage.getItem('kopadi')||''},
+  async save(s){if(window.KAndroid){if(!KAndroid.save(s))throw 0;return}if(window.kSave){await kSave(s);return}localStorage.setItem('kopadi',s)},
+  async file(n,s,m){if(window.KAndroid)return KAndroid.saveFile(n,s,m);if(window.kSaveFile){toast(t('saved')+': '+await kSaveFile(n,s));return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:m}));a.download=n;a.click()},
+  print(){window.KAndroid?KAndroid.print():window.print()}};
+let saveT,chain=Promise.resolve(),saveBad=false,ready=false;
+const flush=()=>{if(!saveT)return chain;clearTimeout(saveT);saveT=null;const s=JSON.stringify(DB);return chain=chain.then(()=>Host.save(s)).then(()=>{saveBad=false},()=>{saveBad=true;toast(t('savefail'))})};
+onChange=()=>{clearTimeout(saveT);saveT=setTimeout(flush,0);soonSync()};
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>document.hidden&&flush());
+// ---------- sync with the Mac server ----------
+const canNet=()=>!!(window.kNet||window.kNetStart||(window.KAndroid&&KAndroid.net));
+const KA=window.KAndroid&&KAndroid.setCfg?KAndroid:null;
+let cfg={};try{cfg=JSON.parse((KA&&KA.cfg())||localStorage.getItem('kopadi-sync')||'{}');if(KA&&cfg.code)KA.setCfg(JSON.stringify(cfg))}catch(e){}
+const saveCfg=()=>{try{const s=JSON.stringify(cfg);KA?KA.setCfg(s):localStorage.setItem('kopadi-sync',s)}catch(e){}};
+// ---- signed interface updates: the shell checks the signature and keeps the file ----
+const hasUi=!!(window.kUi||(window.KAndroid&&KAndroid.ui));
+const shellUi=async(c,a)=>window.kUi?kUi(c,String(a||'')):KAndroid.ui(c,String(a||''));
+let pend=0,pendV='',updMsg='',lastTouch=Date.now();const triedB={};
+for(const e of['pointerdown','keydown','wheel'])addEventListener(e,()=>{lastTouch=Date.now()},{passive:true,capture:true});
+const uiFree=()=>!$('#dlg').open&&!sel.size&&!jsel.size&&!Object.keys(job.w).length&&Date.now()-lastTouch>6e4;
+async function applyUi(force){if(!pend||!(force||uiFree()))return;await flush();if(saveBad)return;await shellUi('reload')}
+window.uiPend=(b,v)=>{if(b>UIB){pend=b;pendV=v||'';updMsg='';if(location.hash==='#/settings'&&uiFree())render()}};
+async function takeUi(text,own){const r=String(await shellUi('install',text));if(r.startsWith('ok ')){const p=r.split(' ');uiPend(+p[1],p[2])}else updMsg=r==='shell'?t('updsh'):r==='old'?t('updold'):t('updbad')+' ('+r+')';if(own){render();toast(updMsg||t('updr')+' '+pendV)}}
+// ---- the Mac looks for new signed versions online; the other devices get them from the Mac ----
+const FEED='https://raw.githubusercontent.com/bovico22/kopadi-updates/main/';let fAt=0,fOk=null,fBusy=false;
+async function checkFeed(own){if(!hasUi||!(srv&&srv.on)||fBusy||(!own&&Date.now()-fAt<6e5))return;fBusy=true;fAt=Date.now();
+  try{const g=async f=>{const x=await fetch(FEED+f+'?t='+Math.floor(Date.now()/6e4),{cache:'no-store'});if(!x.ok)throw Error(x.status);return x.text()};
+    const j=JSON.parse(await g('latest.json'));fOk=true;if(+j.b>Math.max(UIB,pend)&&!triedB['f'+j.b]){const k=await g('kopadi.kup');triedB['f'+j.b]=1;await takeUi(k)}}catch(e){fOk=false}
+  fBusy=false;if(location.hash==='#/settings'&&(own||uiFree()))render()}
+function vVer(){return hasUi?`<section class="card"><h2>${t('ver')}</h2><p><b>Kopadi ${UIV}</b></p><p class="mut">${t(srv&&srv.on?'verm':'verh')}</p>${pend?`<p><b>${t('updr')}: ${esc(pendV)}</b></p>`:''}${updMsg||(srv&&srv.updErr)?`<p>${esc(updMsg||t('updbad')+': '+srv.updErr)}</p>`:''}${srv&&srv.on&&fAt&&!fBusy?`<p class="mut sm">${fOk?t('updck')+': '+tm(fAt):t('updno')}</p>`:''}<div class="row">${srv&&srv.on?`<button class="btn" data-x="feed">${t('updchk')}</button>`:''}${pend?`<button class="btn p" data-x="updgo">${t('updn2')}</button>`:''}<label class="btn" style="color:var(--ink);font-size:16px">${t('updf')}<input type="file" data-upd style="position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0"></label></div></section>`:''}
+function vPower(p){if(!p)return'';const L=(k,v,pane)=>`<div class="li"><span class="g">${t(k)}</span><span class="pill ${v===true?'ok':v===false?'bad':''}">${t(v===true?'pwy':v===false?'pwn':'pwq')}</span>${v!==true&&pane?`<button class="btn" data-x="pane" data-k="${pane}">${t('openset')}</button>`:''}</div>`;
+  return`<section class="card"><h2>${t('pw')}</h2><p class="mut">${t('pwh')}</p>${L('pwr',p.restart,'energy')}${L('pwf',p.fv,'filevault')}${L('pwa',p.auto,'users')}${L('pwk',srv.login)}${L('pwt',p.ts)}<label class="row" style="margin:14px 0 4px"><input type="checkbox" data-lock ${srv.lock?'checked':''} style="margin:0">${t('pwl')}</label><p class="mut sm">${t('pwlh')}</p><p class="mut sm">${t('pwrisk')}</p><button class="btn" data-x="pwcheck">${t('recheck')}</button></section>`}
+let netN=0;const netW={};
+window.kNetDone=(id,ok,v)=>{const w=netW[id];delete netW[id];if(w)ok?w[0](v):w[1](Error(v))};
+const net=(addr,code,body)=>window.kNet?kNet(addr,code,body):new Promise((a,b)=>{const id=++netN;netW[id]=[a,b];window.KAndroid?KAndroid.net(id,addr,code,body):kNetStart(id,addr,code,body)});
+const normAddr=a=>{a=a.trim();const sec=/^https:/i.test(a)||/\.ts\.net(:|\/|$)/i.test(a);if(sec)return'https://'+a.replace(/^https?:\/\//i,'').replace(/\/.*$/,'').toLowerCase();a=a.replace(/^https?:\/\//,'').replace(/\/.*$/,'');return a&&!/:\d+$/.test(a)?a+':8790':a};
+let st={busy:false,ok:null,msg:''},syncT,srv=null;
+function idle(){const a=document.activeElement;return!$('#dlg').open&&!/^#\/(work|settings)/.test(location.hash)&&!(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))&&!sel.size}
+function afterMerge(r){if((r.add||r.upd)&&idle()){const y=scrollY;render();scrollTo(0,y)}}
+function soonSync(){if(!cfg.code)return;clearTimeout(syncT);syncT=setTimeout(()=>syncNow(),1500)}
+async function syncNow(loud){if(!cfg.code||!canNet()||!ready||(srv&&srv.on))return;if(st.busy){if(!loud)soonSync();return}st.busy=true;
+  const list=[...new Set([cfg.good,...cfg.addrs].filter(Boolean))];let err;
+  for(const a of list){try{const call=async q=>{const x=JSON.parse(await net(a,cfg.code,JSON.stringify({...q,now:Date.now()})));if(x.err)throw Error(x.err);
+        if(x.ui)st.ui=x.ui;if(x.addrs)cfg.addrs=[...new Set([a,...x.addrs])].slice(0,8);st.skew=Math.abs((x.now||Date.now())-Date.now())>12e4;return x};
+      const r=await clientSync(call);await flush();cfg.good=a;cfg.last=Date.now();saveCfg();const nu=st.ui||0;if(hasUi&&nu>Math.max(UIB,pend)&&!triedB[nu]){triedB[nu]=1;const u=JSON.parse(await net(a,cfg.code,JSON.stringify({op:'ui'})));if(u.kup)await takeUi(u.kup)}
+      st={busy:false,ok:true,msg:st.skew?t('clock'):''};afterMerge(r);dot();if(loud)toast(t('saved')+(r.add+r.upd?` ↓${r.add+r.upd}`:'')+(r.sent?` ↑${r.sent}`:''));return true}
+    catch(e){err=e;if(/code/.test(e.message))break}}
+  const m=String(err&&err.message);st={busy:false,ok:false,msg:/code/.test(m)?t('badcode'):/busy|save/.test(m)?t('syncfail'):t('offl')};dot();if(loud)toast(st.msg);return false}
+const tm=x=>x?new Date(x).toLocaleString(DB.set.lang==='en'?'en-GB':'el-GR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+function dot(){const e=$('#dot');if(e){e.style.background=st.ok==null?'#8b959a':st.ok?'#4cc38a':'#f0a33a';e.title=cfg.last?t('lasts')+': '+tm(cfg.last):''}const s=$('#syst');if(s)s.innerHTML=syncState()}
+const syncState=()=>`<span class="pill ${st.ok===false?'warn':'ok'}">${t('conned')}: ${esc((cfg.good||cfg.addrs[0]).replace(/^https:\/\//,'').replace(/:8790$/,''))}</span> <span class="mut" style="display:inline-block">${t('lasts')}: ${tm(cfg.last)||'–'}</span>${st.msg?`<p>${esc(st.msg)}</p>`:''}`;
+// called by the Mac shell for each authenticated request; answers only after the change is on disk
+window.syncServe=async txt=>{if(!ready)return JSON.stringify({err:'busy'});const q=JSON.parse(txt),r=serveOp(q);if(q.op==='push'){await flush();if(saveBad)return JSON.stringify({err:'save'});afterMerge(r.done)}return JSON.stringify(r)};
+async function loadSrv(){if(window.kSrv){srv=await kSrv('get');if(location.hash==='#/settings')render()}}
+function vSync(){const S=srv;let h='';
+  if(S&&S.on){h=`<section class="card"><h2>${t('srvon')}</h2>${S.err?`<p class="pill bad">${t('srverr')}: ${esc(S.err)}</p>`:''}<p class="mut">${t('srvh')}</p><dl style="font-size:18px"><dt>${t('addr')}</dt><dd><b>${S.addrs.map(esc).join(`</b> ${t('or')} <b>`)}</b></dd><dt>${t('scode')}</dt><dd><b id="scode" style="user-select:all;letter-spacing:.05em">${esc(S.code)}</b></dd><dt>${t('seen')}</dt><dd>${tm(S.seen)||t('never')}</dd></dl>
+   <label class="row" style="margin:14px 0"><input type="checkbox" data-login ${S.login?'checked':''} style="margin:0">${t('login')}</label><p class="mut sm">${t('srvclose')}</p><div class="row"><button class="btn" data-x="newcode">${t('newcode')}</button><button class="btn" data-x="srvoff">${t('stopsrv')}</button></div></section>
+   <section class="card"><h2>${t('pub')}</h2><p class="mut">${t('pubh')}</p>${S.pub?`<dl><dt>${t('pubaddr')}</dt><dd><b style="user-select:all">${esc(S.pub)}</b> ${S.pubOk?`<span class="pill ok">${t('pubok')}</span>`:''}</dd></dl>`:''}${S.pubWait?`<p><b>${t(S.pubWait==='approve'?'pubapp':'pubstart')}</b></p>`:''}${S.pubErr?`<p><b>${esc({test:t('pubdns'),notfound:t('pubnf'),stopped:t('pubst'),ports:t('pubpo'),approve:t('pubto')}[S.pubErr]||S.pubErr)}</b></p>`:''}<div class="row" style="margin-top:14px">${S.pub?`<button class="btn" data-x="pubtest">${t('pubtest')}</button><button class="btn" data-x="puboff">${t('puboff')}</button>`:S.pubWait?'':`<button class="btn p" data-x="pubon">${t('pubon')}</button>`}</div></section>
+   <section class="card"><h2>${t('gd')}</h2><p class="mut">${t('gdh')}</p>${S.bkErr?`<p class="pill bad">${t('bkfail')}: ${esc(S.bkErr)}</p>`:''}${S.dir?`<dl><dt>${t('folder')}</dt><dd>${esc(S.dir)}</dd><dt>${t('lastbk')}</dt><dd>${S.lastFile?esc(S.lastFile)+' ('+tm(S.lastAt)+')':'–'}</dd><dt>${t('nfiles')}</dt><dd>${S.files}</dd></dl>`:`<p><b>${t('nofolder')}</b></p>`}<div class="row" style="margin-top:14px">${S.dir?`<button class="btn p" data-x="bknow">${t('bknow')}</button>`:''}<button class="btn" data-x="bkdir">${t('choose')}</button></div></section>${vPower(S.power)}`;return h}
+  if(S)h+=`<section class="card"><h2>${t('sync')}</h2><p class="mut">${t('mksrvh')}</p><button class="btn p" data-x="srvon">${t('mksrv')}</button></section>`;
+  if(canNet())h+=cfg.code?`<section class="card"><h2>${t('sync')}</h2><div id="syst">${syncState()}</div><div class="row" style="margin-top:14px"><button class="btn p" data-x="sync">${t('syncnow')}</button><button class="btn" data-x="disc">${t('disc')}</button></div></section>`
+    :`<section class="card"><h2>${t('connect')}</h2><p class="mut">${t('connh')}</p><form id="pair"><div class="form"><label>${t('addr')}<input name="addr" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.1.249"></label><label>${t('scode')}<input name="code" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"></label></div><button class="btn p" style="margin-top:14px">${t('connect')}</button></form></section>`;
+  return h}
+async function pair(f){const a=normAddr(f.addr.value),c=f.code.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!a||c.length!==16){toast(t('badcode'));return}
+  cfg={addrs:[a],code:c};const b=$('button',f);b.disabled=true;if(await syncNow(true)){saveCfg();render()}else{cfg={};saveCfg();b.disabled=false}}
+setInterval(()=>{applyUi();checkFeed();if(!document.hidden)syncNow();if(srv&&srv.on)loadSrv0()},3e4);const loadSrv0=async()=>{srv=await kSrv('get')};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
+// ---------- forms ----------
+const opt=(l,v,blank)=>(blank!=null?`<option value="">${esc(blank)}</option>`:'')+l.map(([k,n])=>`<option value="${esc(k)}" ${k===(v||'')?'selected':''}>${esc(n)}</option>`).join('');
+const fld=(k,o={},v='',lb)=>{const L=esc(lb||t(k));
+  if(o.opt)return`<label class="${o.w||''}">${L}<select name="${k}">${opt(o.opt,v,o.blank)}</select></label>`;
+  if(o.area)return`<label class="w">${L}<textarea name="${k}" rows="3">${esc(v)}</textarea></label>`;
+  if(o.animal){const a=A(v);return`<label>${L}<input name="${k}" data-animal list="${o.animal}" autocomplete="off" value="${esc(a?pick(a):'')}"></label>`}
+  return`<label class="${o.w||''}">${L}<input name="${k}" type="${o.t||'text'}" ${o.t==='number'?'step="any" inputmode="decimal"':''} ${o.list?`list="${o.list}"`:''} ${o.req?'required':''} value="${esc(v)}"></label>`};
+let pickMap=new Map();
+const pick=a=>{const same=index().list.filter(x=>full(x)===full(a)).length>1;return full(a)+(same?' ('+(dt(a.birth)||a.id.slice(-5))+')':'')};
+function lists(){pickMap=new Map();const o={dlF:[],dlM:[],dlB:new Set(),dlMed:new Set(),dlTech:new Set(),dlEmb:new Set()};
+  const cnt={};for(const a of index().list)cnt[full(a)]=(cnt[full(a)]||0)+1;
+  for(const a of index().list){const p=full(a)+(cnt[full(a)]>1?' ('+(dt(a.birth)||a.id.slice(-5))+')':'');pickMap.set(p,a.id);if(a.sex==='F')o.dlF.push(p);else if(a.sex==='M')o.dlM.push(p);if(a.breed)o.dlB.add(a.breed)}
+  for(const e of Object.values(DB.events)){if(e.med)o.dlMed.add(e.med);if(e.tech)o.dlTech.add(e.tech);if(e.embryo)o.dlEmb.add(e.embryo)}
+  $('#lists').innerHTML=Object.entries(o).map(([k,l])=>`<datalist id="${k}">${[...l].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`).join('')}
+function read(f){const o={};for(const e of f.elements){if(!e.name)continue;let v=e.type==='checkbox'?(e.checked?1:''):e.value.trim();
+  if('animal'in e.dataset&&v){let id=pickMap.get(v);if(!id){const m=index().list.filter(a=>norm(a.tag)===norm(v)||norm(a.name)===norm(v));if(m.length===1)id=m[0].id}
+    if(!id){e.focus();toast(t(m0(e.name))+': '+t('pickbull'));return null}v=id}
+  if(e.type==='number'&&v!=='')v=+v;o[e.name]=v}return o}
+const m0=k=>k==='bull'?'bullf':k;
+let onSubmit=null,onDel=null;
+function dlg(title,body,submit,del){const d=$('#dlg');lists();d.innerHTML=`<form method="dialog"><h2>${title}</h2><div class="form">${body}</div><div class="foot">${del?`<button type="button" class="btn d" data-x="del">${t('del')}</button>`:''}<button type="button" class="btn" data-x="close">${t('cancel')}</button><button class="btn p">${t('save')}</button></div></form>`;
+  onSubmit=submit;onDel=del;d.showModal()}
+function animalForm(a){const n=!a;a=a||{cls:'calf',st:'active',birth:today(),con:'AI'};const s=k=>[k,t(k)],g=a.genes||{};
+  dlg(n?t('add'):t('edit')+' '+esc(label(a)),fld('tag',{},a.tag)+fld('name',{},a.name)+fld('cls',{opt:['calf','cow','bull'].map(s)},a.cls,t('type'))+fld('sex',{opt:['F','M','S'].map(s),blank:'–'},a.sex)+fld('birth',{t:'date'},a.birth)+fld('breed',{list:'dlB'},a.breed)+
+  fld('sire',{animal:'dlM'},a.sire)+fld('dam',{animal:'dlF'},a.dam)+fld('bdam',{animal:'dlF'},a.bdam)+fld('con',{opt:['AI','NS','ET'].map(s),blank:'–'},a.con)+fld('eid',{},a.eid)+fld('reg',{},a.reg)+fld('wcc',{t:'number'},a.wcc)+fld('inb',{t:'number'},a.inb)+
+  GENES.map(x=>`<label>${x}<select name="gene_${x}">${opt([['F',t('gF')],['C',t('gC')],['A',t('gA')]],g[x],t('g'))}</select></label>`).join('')+
+  locF(a.id?locOf(a):{barn:'',box:''})+fld('bw',{t:'number'},a.bw)+fld('wean',{t:'date'},a.wean)+fld('horn',{opt:['dehorned','horned','polled'].map(s),blank:'–'},a.horn)+fld('cat',{},a.cat)+fld('pdate',{t:'date'},a.pdate)+fld('st',{opt:['active','sold','dead','ref'].map(s)},a.st)+fld('exit',{t:'date'},a.exit)+fld('cause',{},a.cause)+fld('notes',{area:1},a.notes),
+  o=>{if(!o.tag&&!o.name){toast(t('needtag'));return false}const genes={};for(const x of GENES){if(o['gene_'+x])genes[x]=o['gene_'+x];delete o['gene_'+x]}
+    if(a.id&&[o.sire,o.dam,o.bdam].includes(a.id)){toast(t('pickbull'));return false}
+    if(!o.bdam&&o.con!=='ET')o.bdam=o.dam;const id=a.id||uid(),{barn,box}=o;delete o.barn;delete o.box;put('animals',{...a,...o,genes,id});setLoc(id,barn,box);if(n)location.hash='#/a/'+id},
+  n?null:()=>{drop('animals',a.id);location.hash='#/herd'})}
+const brF=e=>{const et=e.m==='ET';return fld('m',{opt:['AI','ET','NS'].map(k=>[k,t(k)])},e.m||'AI',t('method'))+`<div data-et class="w" ${et?'':'hidden'}>${fld('embryo',{list:'dlEmb'},e.embryo)}</div>`+fld('bull',{animal:'dlM'},e.bull,t(et?'esire':'bullf')).replace('<label>','<label data-bl>')+`<div data-et ${et?'':'hidden'}>${fld('donor',{animal:'dlF'},e.donor)}</div>`};
+const evFields={move:e=>locF(e),breed:e=>brF(e)+fld('due',{t:'date'},e.due)+fld('tech',{list:'dlTech'},e.tech)+fld('side',{opt:[['L',t('L')],['R',t('R')]],blank:'–'},e.side)+`<label class="row" style="align-self:end"><input type="checkbox" name="fail" ${e.fail?'checked':''} style="margin:0"> ${t('fail')}</label>`,
+  preg:e=>fld('res',{opt:[['preg',t('preg')],['open',t('open')]]},e.res)+fld('how',{},e.how)+fld('due',{t:'date'},e.due),weight:e=>fld('kg',{t:'number',req:1},e.kg),
+  treat:e=>fld('med',{list:'dlMed',req:1},e.med)+fld('dose',{},e.dose)+fld('until',{t:'date'},e.until),heat:()=>'',flush:e=>fld('bull',{animal:'dlM'},e.bull,t('bullf')),note:()=>''};
+function eventForm(k,ids,e){const n=!e;e=e||{d:today(),m:'AI'};
+  dlg(t('ev'+k)+' '+(ids.length===1?chip(A(ids[0])):`(${ids.length} ${t('sel')})`),fld('d',{t:'date',req:1},e.d,t('date'))+evFields[k](e)+fld('note',{area:1},e.note),
+  o=>{if(k==='breed'){if(!o.due||(!n&&o.due===e.due&&(o.d!==e.d||o.m!==e.m)))o.due=dueOf(o.m,o.d);if(o.m!=='ET')o.donor=o.embryo='';else if(!o.embryo&&!o.note){toast(t('needemb'));return false}}if(k==='move'&&!o.barn){toast(t('needbarn'));return false}for(const a of ids)put('events',{...e,...o,id:e.id||uid(),a,k});sel.clear()},
+  n?null:()=>drop('events',e.id))}
+function calvingForm(cow){const r=repro(cow),b=r.b||{};const et=b.m==='ET';
+  dlg(t('calving')+' '+chip(cow),fld('birth',{t:'date',req:1},today(),t('date'))+fld('tag',{},'',t('calftag'))+fld('sex',{opt:[['F',t('F')],['M',t('M')]],blank:'–'},'')+fld('bw',{t:'number'})+fld('breed',{list:'dlB'})+fld('sire',{animal:'dlM'},b.bull)+(et?fld('dam',{animal:'dlF'},b.donor):'')+locF(locOf(cow))+fld('st',{opt:[['active',t('active')],['dead',t('dead')]]},'active')+fld('notes',{area:1},et?[b.embryo,b.note].filter(Boolean).join('\n'):''),
+  o=>{if(!o.tag&&o.st==='active'){toast(t('needtag'));return false}if(o.st==='dead'){o.tag=o.tag||'✝ '+label(cow);o.exit=o.birth}const id=uid(),{barn,box}=o;delete o.barn;delete o.box;put('animals',{...o,dam:et?o.dam:cow.id,bdam:cow.id,con:b.m||'',cls:'calf',id});if(o.st==='active')setLoc(id,barn,box,o.birth)})}
+// ---------- screens ----------
+const sel=new Set();let flt={q:'',cls:'',breed:'',rep:'',st:'active',barn:'',box:''},job={k:'weight',mode:'one',w:{},v:{},log:[],f:{q:'',cls:'',rep:'',barn:'',box:''}},rep={k:'inv'};
+const jsel=new Set();const inLoc=(a,f)=>{if(!f.barn)return true;const l=locOf(a);return f.barn==='none'?!l.barn:l.barn===f.barn&&(!f.box||l.box===f.box)};
+const barnFlt=(f,at)=>`<select ${at}="barn" aria-label="${t('barn')}">${opt([...BARNS.map(b=>[b,t('b'+b)]),['none',t('nobarn')]],f.barn,t('barn'))}</select><select ${at}="box" aria-label="${t('box')}" ${boxesOf(f.barn==='none'?'':f.barn).length?'':'disabled'}>${opt(boxesOf(f.barn==='none'?'':f.barn).map(x=>[x,'Box '+x.toUpperCase()]),f.box,t('box'))}</select>`;
+const li=(a,mid,right,extra='')=>`<div class="li"><a href="#/a/${esc(a.id)}" style="text-decoration:none">${chip(a)}</a><div class="g">${mid}</div>${right||''}${extra}</div>`;
+const more=(l,f)=>l.slice(0,6).map(f).join('')+(l.length>6?`<details><summary class="btn" style="margin-top:8px">+ ${l.length-6}</summary>${l.slice(6).map(f).join('')}</details>`:'');
+function vToday(){const L=actives(),T=today(),fem=L.filter(a=>a.sex==='F').map(a=>({a,r:repro(a)}));const n=c=>L.filter(a=>a.cls===c).length;
+  const soon=fem.filter(x=>x.r.due&&x.r.s!=='open'&&diffD(x.r.due,T)>=-14&&diffD(x.r.due,T)<=60).sort((x,y)=>x.r.due<y.r.due?-1:1);
+  const over=fem.filter(x=>x.r.due&&x.r.s!=='open'&&diffD(x.r.due,T)<-14).sort((x,y)=>x.r.due<y.r.due?1:-1);
+  const chk=fem.filter(x=>x.r.s==='bred'&&diffD(T,x.r.b.d)>=28&&diffD(x.r.due,T)>=-14);const wd=L.map(a=>({a,u:withdrawal(a)})).filter(x=>x.u);
+  const by={};for(const a of L)if(a.tag)(by[norm(a.tag)]=by[norm(a.tag)]||[]).push(a);
+  const fix=[['dup',Object.values(by).filter(l=>l.length>1).flat()],['old',L.filter(a=>a.cls==='calf'&&ageM(a)>12)],['nob',L.filter(a=>!a.birth)],['nobr',L.filter(a=>!a.breed)],['nosex',L.filter(a=>!a.sex)]].filter(x=>x[1].length);
+  const sm=x=>`${esc(x.a.name||x.a.breed||'')}<div class="mut sm">${t(x.r.s)}${x.r.b&&x.r.b.bull?' · '+esc(label(A(x.r.b.bull))):''}</div>`;
+  const calv=x=>`<button class="btn" data-x="calve" data-id="${esc(x.a.id)}">${t('calving')}</button>`;
+  return`<div class="top"><h1>${new Date().toLocaleDateString(DB.set.lang==='en'?'en-GB':'el-GR',{weekday:'long',day:'numeric',month:'long'})}</h1><button class="btn p" data-x="addA">${t('add')}</button></div>
+  ${srv&&srv.on&&(srv.bkErr||srv.err||!srv.dir)?`<p class="card"><a href="#/settings">${esc(srv.err?t('srverr'):srv.dir?t('bkfail'):t('nofolder'))}</a></p>`:''}<p class="sum"><span><b>${L.length}</b> ${t('alive')}</span><span><b>${n('cow')}</b> ${t('cows')}</span><span><b>${n('bull')}</b> ${t('bulls')}</span><span><b>${n('calf')}</b> ${t('calves')}</span></p>
+  <div class="grid"><div><section class="card"><h2>${t('soon')}</h2>${soon.length?more(soon,x=>li(x.a,sm(x),`<span class="pill ${diffD(x.r.due,T)<8?'warn':'ok'}">${dt(x.r.due)}</span>`,calv(x))):`<p class="mut">${t('allok')}</p>`}</section>
+  <section class="card"><h2>${t('check')}</h2>${chk.length?more(chk,x=>li(x.a,sm(x),`<span class="mut sm">${diffD(T,x.r.b.d)} ${t('days')}</span>`,`<button class="btn" data-x="ev" data-k="preg" data-id="${esc(x.a.id)}">${t('record')}</button>`)):`<p class="mut">${t('allok')}</p>`}
+  ${wd.length?`<h2 style="margin-top:18px">${t('wd')}</h2>`+more(wd,x=>li(x.a,esc(x.a.breed||''),`<span class="pill bad">${dt(x.u)}</span>`)):''}</section>
+  <section class="card"><h2>${t('fix')}</h2>${fix.length?fix.map(([k,l])=>`<details class="li" style="display:block"><summary>${t(k)} <b>${l.length}</b></summary>${l.map(a=>li(a,`${esc(a.name||a.breed||'')} <span class="mut sm">${dt(a.birth)}</span>`)).join('')}</details>`).join(''):`<p class="mut">${t('allok')}</p>`}</section></div><div><section class="card"><h2>${t('overdue')}${over.length?` (${over.length})`:''}</h2>${over.length?`<p class="mut sm">${t('overdueh')}</p>`+more(over,x=>li(x.a,`${dt(x.r.due)}<div class="mut sm">${diffD(T,x.r.due)} ${t('late')}</div>`,calv(x),`<button class="btn" data-x="mkopen" data-id="${esc(x.a.id)}">${t('open')}</button>`)):`<p class="mut">${t('allok')}</p>`}</section></div></div>`}
+function herdRows(){const q=norm(flt.q);return index().list.filter(a=>(!flt.st||a.st===flt.st)&&(!flt.cls||a.cls===flt.cls)&&(!flt.breed||(a.breed||'')===flt.breed)&&(!flt.rep||(repro(a)||{}).s===flt.rep)&&inLoc(a,flt)&&(!q||[a.tag,a.name,a.eid,a.reg,a.notes].some(v=>norm(v).includes(q)))).sort(cmp)}
+function herdTable(){const l=herdRows();return`<p class="mut sm">${l.length} ${t('showing')}</p>${l.length?`<div class="card tw" style="padding:4px 6px"><table><thead><tr><th style="width:36px"><input type="checkbox" data-x="selall" aria-label="${t('all')}"></th><th>${t('tag')}</th><th>${t('type')}</th><th class="hm">${t('breed')}</th><th class="hm">${t('age')}</th><th class="hm">${t('loc')}</th><th class="hm">${t('sire')}</th><th class="hm num">${t('last')}</th><th>${t('st')}</th></tr></thead><tbody>${l.map(a=>{const w=lastW(a);return`<tr data-go="${esc(a.id)}"><td><input type="checkbox" data-sel="${esc(a.id)}" ${sel.has(a.id)?'checked':''} aria-label="${esc(label(a))}"></td><td><a href="#/a/${esc(a.id)}" style="text-decoration:none">${chip(a)}</a>${a.name&&a.name!==a.tag?`<div class="sm">${esc(a.name)}</div>`:''}<div class="mut sm pm">${esc(locTxt(locOf(a)))}</div></td><td>${t(a.cls)}<div class="mut sm">${t(a.sex)}</div></td><td class="hm">${esc(a.breed)}</td><td class="hm">${age(a)}</td><td class="hm">${esc(locTxt(locOf(a)))}</td><td class="hm">${esc(label(A(a.sire)))}</td><td class="hm num">${w?nn(w.kg)+' kg':''}</td><td>${a.st!=='active'?`<span class="pill">${t(a.st)}</span>`:a.cls==='cow'?reproPill(repro(a)):''}</td></tr>`}).join('')}</tbody></table></div>`:`<p class="empty mut">${t('nf')}</p>`}${selBar()}`}
+const selBar=()=>sel.size?`<div class="sel row"><b>${sel.size} ${t('sel')}</b>${['move','treat','preg','breed','note'].map(k=>`<button class="btn" data-x="evsel" data-k="${k}">${t('ev'+k)}</button>`).join('')}<button class="btn" data-x="selnone">${t('cancel')}</button></div>`:'';
+function vHerd(){const s=k=>[k,t(k)],br=[...new Set(index().list.map(a=>a.breed).filter(Boolean))].sort().map(b=>[b,b]);
+  return`<div class="top"><h1>${t('herd')}</h1><button class="btn p" data-x="addA">${t('add')}</button></div><div class="flt"><input type="search" data-f="q" placeholder="${t('search')}" aria-label="${t('search')}" value="${esc(flt.q)}">${[['cls',['cow','bull','calf'].map(s),t('type')],['breed',br,t('breed')],['rep',['open','bred','preg'].map(s),t('breeding')],['st',['active','sold','dead','ref'].map(s),t('all')]].map(([k,o,b])=>`<select data-f="${k}" aria-label="${b}">${opt(o,flt[k],b)}</select>`).join('')}${barnFlt(flt,'data-f')}</div><div id="hl">${herdTable()}</div>`}
+function evLine(e){const p=[];if(e.k==='move')p.push(esc(locTxt(e)||t('nobarn')));if(e.k==='breed'){p.push(t(e.m));if(e.embryo)p.push('<b>'+esc(e.embryo)+'</b>');if(e.bull)p.push(esc(label(A(e.bull))));if(e.donor)p.push(t('donor')+' '+esc(label(A(e.donor))));if(e.due)p.push(t('due')+' '+dt(e.due));if(e.fail)p.push(`<span class="pill bad">${t('fail')}</span>`)}
+  if(e.k==='preg'){p.push(t(e.res));if(e.due)p.push(t('due')+' '+dt(e.due))}if(e.k==='weight')p.push(nn(e.kg,e.kg%1?1:0)+' kg');if(e.k==='treat'){p.push(esc(e.med),esc(e.dose));if(e.until)p.push(t('until')+' '+dt(e.until))}if(e.k==='flush'&&e.bull)p.push(esc(label(A(e.bull))));if(e.note)p.push(esc(e.note));return p.filter(Boolean).join(' · ')}
+function chart(w){const l=[...w].reverse(),X=l.map(e=>Date.parse(e.d)),Y=l.map(e=>+e.kg),x0=X[0],x1=X[X.length-1],lo=Math.min(...Y),hi=Math.max(...Y);if(l.length<2||x0===x1)return'';
+  const px=x=>44+(x-x0)/(x1-x0)*430,py=y=>18+(1-(y-lo)/((hi-lo)||1))*100;
+  return`<svg viewBox="0 0 500 150" style="width:100%" role="img" aria-label="${t('weights')}"><g stroke="var(--line)"><path d="M44 18H480M44 118H480"/></g><g fill="var(--mut)" font-size="13"><text x="0" y="22">${nn(hi)}</text><text x="0" y="122">${nn(lo)}</text><text x="44" y="142">${dt(l[0].d)}</text><text x="480" y="142" text-anchor="end">${dt(l[l.length-1].d)}</text></g><path d="M${l.map((e,i)=>px(X[i])+' '+py(Y[i])).join('L')}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>${l.map((e,i)=>`<circle cx="${px(X[i])}" cy="${py(Y[i])}" r="4" fill="var(--acc)"><title>${dt(e.d)}: ${nn(e.kg)} kg</title></circle>`).join('')}</svg>`}
+function vAnimal(id){const a=A(id);if(!a)return`<p class="empty">${t('nf')}</p>`;const r=repro(a),w=evs(id,'weight'),g=adg(a),wd=withdrawal(a),pr=(index().prog[id]||[]).slice().sort((x,y)=>(x.birth||'')<(y.birth||'')?1:-1);
+  const lk=i=>{const x=A(i);return x?`<a href="#/a/${esc(i)}">${esc(full(x))}</a>`:''};const d=[['loc',esc(locTxt(locOf(a)))],['type',[t(a.cls),t(a.sex)].filter(Boolean).join(', ')],['breed',esc(a.breed)],['birth',a.birth?dt(a.birth)+' ('+age(a)+')':''],['con',t(a.con)],['bdam',a.bdam&&a.bdam!==a.dam?lk(a.bdam):''],['calved',a.sex==='F'?dt(lastCalving(a)):''],['eid',esc(a.eid)],['reg',esc(a.reg)],['bw',nn(a.bw,1)],['wean',dt(a.wean)],['horn',t(a.horn)],['cat',esc(a.cat)],['pdate',dt(a.pdate)],['exit',dt(a.exit)],['cause',esc(a.cause)],['notes',esc(a.notes).replace(/\n/g,'<br>')]].filter(x=>x[1]);
+  const pc=(i,row,col,span)=>{const x=A(i);return`<${x?`a href="#/a/${esc(i)}"`:'div class="mut"'} style="grid-area:${row}/${col}/span ${span}">${x?`<b>${esc(full(x))}</b><span class="mut">${esc(x.breed||'')}</span>`:t('unknown')}</${x?'a':'div'}>`};
+  const S=A(a.sire)||{},D=A(a.dam)||{},SS=A(S.sire)||{},SD=A(S.dam)||{},DS=A(D.sire)||{},DD=A(D.dam)||{};
+  const coi=kin(a.sire,a.dam),gg=a.genes||{};
+  const hist=[...evs(id).map(e=>({d:e.d,h:`<b>${t('ev'+e.k)}</b><div>${evLine(e)}</div>`,e:e.id})),...(index().born[id]||[]).map(c=>({d:c.birth||'',h:`<b>${t('calving')}</b><div>${chip(c)} ${t(c.sex)}</div>`,go:c.id}))].sort((x,y)=>x.d<y.d?1:-1);
+  return`<div class="top"><div class="row">${chip(a,'xl')}<div><h1>${esc(a.name&&a.name!==a.tag?a.name:t(a.cls))}</h1><div class="row" style="margin-top:5px">${a.st!=='active'?`<span class="pill">${t(a.st)}</span>`:''}${a.sex==='F'&&a.st==='active'?reproPill(r):''}${r&&r.due?`<span class="pill">${t('due')} ${dt(r.due)}</span>`:''}${wd?`<span class="pill bad">${t('until')} ${dt(wd)}</span>`:''}</div></div></div><button class="btn" data-x="editA" data-id="${esc(id)}">${t('edit')}</button></div>
+  <div class="row noprint" style="margin-bottom:16px">${(a.sex==='F'?['breed','preg','heat','flush']:[]).concat('weight','treat','move','note').map(k=>`<button class="btn" data-x="ev" data-k="${k}" data-id="${esc(id)}">${t('ev'+k)}</button>`).join('')}${a.sex==='F'?`<button class="btn p" data-x="calve" data-id="${esc(id)}">${t('calving')}</button>`:''}</div>
+  <div class="grid"><div><section class="card"><h2>${t('details')}</h2><dl>${d.map(([k,v])=>`<dt>${t(k)}</dt><dd>${v}</dd>`).join('')}</dl></section>
+  <section class="card"><h2>${t('pedigree')}</h2><div class="ped">${pc(a.sire,1,1,2)}${pc(a.dam,3,1,2)}${pc(S.sire,1,2,1)}${pc(S.dam,2,2,1)}${pc(D.sire,3,2,1)}${pc(D.dam,4,2,1)}${pc(SS.sire,1,3,1)}${pc(SD.sire,2,3,1)}${pc(DS.sire,3,3,1)}${pc(DD.sire,4,3,1)}</div></section>
+  <section class="card"><h2>${t('genes')}</h2><div class="row">${GENES.map(x=>`<span class="pill ${gg[x]==='F'?'ok':gg[x]==='C'?'warn':gg[x]==='A'?'bad':''}">${x}: ${t('g'+(gg[x]||''))}</span>`).join('')}</div><dl style="margin-top:12px">${a.wcc?`<dt>WCC</dt><dd>${nn(a.wcc,2)}%</dd>`:''}${a.inb?`<dt>${t('inb')}</dt><dd>${nn(a.inb,2)}</dd>`:''}<dt>${t('coi')}</dt><dd>${a.sire&&a.dam?nn(coi*100,1)+'%':t('unknown')}</dd></dl></section></div>
+  <div>${w.length?`<section class="card"><h2>${t('weights')}</h2>${chart(w)}<p style="margin:6px 0 0">${nn(w[0].kg)} kg, ${dt(w[0].d)}${g!=null?` · ${t('adg')} ${nn(g,2)} kg`:''}</p></section>`:''}
+  <section class="card"><h2>${t('history')}</h2>${hist.length?hist.map(h=>`<${h.e?`button type="button" data-x="evedit" data-id="${esc(h.e)}"`:`a href="#/a/${esc(h.go)}"`} class="li" style="background:none;text-align:left;border-left:0;border-right:0;border-bottom:0;cursor:pointer"><span class="mut sm" style="width:84px;flex:none">${dt(h.d)}</span><span class="g">${h.h}</span></${h.e?'button':'a'}>`).join(''):`<p class="mut">${t('none')}</p>`}</section>
+  ${pr.length?`<section class="card"><h2>${t('progeny')} (${pr.length})</h2><div class="row">${pr.map(c=>`<a href="#/a/${esc(c.id)}">${chip(c)}</a>`).join('')}</div></section>`:''}</div></div>`}
+let mt={f:'',m:''};
+function mateRes(){const f=A(mt.f),m=A(mt.m);if(!f||!m)return'';const r=mating(f,m),p=r.coi*100,c={risk:'bad',part:'warn',carry:'warn',clear:'ok',unk:''};
+  return`<p style="font-size:18px">${t('matecoi')}: <b>${nn(p,1)}%</b> ${p>=12.5?`<span class="pill bad">!</span>`:p>=6.25?`<span class="pill warn">!</span>`:''}</p>${r.genes.map(x=>`<div class="li"><b style="width:50px">${x.g}</b><span class="g">${t('g'+x.x)} × ${t('g'+x.y)}</span><span class="pill ${c[x.r]}">${t(x.r)}${x.r==='risk'?' '+nn(x.pa*100)+'%':''}</span></div>`).join('')}`}
+function vBreeding(){lists();const L=actives().filter(a=>a.sex==='F'&&(a.cls==='cow'||repro(a).s!=='open')).map(a=>({a,r:repro(a)}));
+  const g=(k,s)=>{const l=L.filter(x=>x.r.s===k).sort(s);return`<section class="card"><h2>${t('pl'+k)} (${l.length})</h2>${l.length?more(l,x=>li(x.a,`${esc(x.a.name||x.a.breed||'')}<div class="mut sm">${x.r.b?t(x.r.b.m)+' '+dt(x.r.b.d)+(x.r.b.bull?' · '+esc(label(A(x.r.b.bull))):''):x.r.lc?t('calved')+' '+dt(x.r.lc):''}</div>`,x.r.due&&k!=='open'?`<span class="pill ${x.r.due<today()?'bad':''}">${dt(x.r.due)}</span>`:'',k==='open'?`<button class="btn" data-x="ev" data-k="breed" data-id="${esc(x.a.id)}">${t('evbreed')}</button>`:'')):`<p class="mut">${t('none')}</p>`}</section>`};
+  const due=(x,y)=>(x.r.due||'9')<(y.r.due||'9')?-1:1;
+  return`<div class="top"><h1>${t('breeding')}</h1></div><div class="grid"><div>${g('preg',due)}${g('bred',due)}</div><div><section class="card"><h2>${t('mate')}</h2><form id="mate" class="form">${fld('f',{animal:'dlF'},mt.f,t('matefem'))}${fld('m',{animal:'dlM'},mt.m,t('bullf'))}</form><div id="mres" style="margin-top:12px">${mateRes()}</div><p class="mut sm">${t('mateh')}</p></section>${g('open',(x,y)=>x.r.lc<y.r.lc?-1:1)}</div></div>`}
+const FEM=['breed','preg'],JOBS=['weight','breed','preg','treat','move','note'];
+function jobFields(){const k=job.k,v=job.v[k]||{};return fld('d',{t:'date',req:1},job.d||today(),t('date'))+(k==='breed'?brF(v)+fld('tech',{list:'dlTech'},v.tech):k==='treat'?fld('med',{list:'dlMed'},v.med)+fld('dose',{},v.dose)+fld('until',{t:'date'},v.until):k==='preg'?fld('res',{opt:[['preg',t('preg')],['open',t('open')]]},v.res||'preg')+fld('how',{},v.how):k==='move'?locF({barn:v.barn||'',box:v.box||''}):'')+(k==='weight'||k==='move'?'':fld('note',{w:'w'},v.note))}
+const jobList=()=>{const f=job.f,q=norm(f.q);return actives().filter(a=>(!FEM.includes(job.k)||a.sex==='F')&&(!f.cls||a.cls===f.cls)&&(!f.rep||(repro(a)||{}).s===f.rep)&&inLoc(a,f)&&(!q||[a.tag,a.name,a.eid,a.breed].some(x=>norm(x).includes(q))))};
+const jobIds=()=>job.k==='weight'?[...new Set([...jsel,...Object.keys(job.w)])]:[...jsel];
+const jobN=()=>{const n=jobIds().length;return`${t('recn')} ${n} ${t(n===1?'an1':'an')}`};
+const jobRows=()=>{const l=jobList();return l.length?l.map(a=>`<label class="li pk"><input type="checkbox" data-jsel="${esc(a.id)}" ${jsel.has(a.id)?'checked':''}>${chip(a)}<span class="g">${esc(a.name&&a.name!==a.tag?a.name:a.breed||t(a.cls))}<span class="mut sm" style="display:block">${[t(a.cls),age(a),esc(locTxt(locOf(a)))].filter(Boolean).join(' · ')}</span></span>${job.k==='weight'?`<input type="number" class="kgi" step="any" min="0" inputmode="decimal" placeholder="kg" data-kg="${esc(a.id)}" value="${esc(job.w[a.id])}" aria-label="${t('kg')} ${esc(label(a))}">`:a.cls==='cow'?reproPill(repro(a)):''}</label>`).join(''):`<p class="mut">${t('nf')}</p>`};
+function logRows(){return job.log.length?job.log.map((b,i)=>{const l=b.map(x=>DB.events[x]).filter(e=>e&&!e.del&&A(e.a));if(!l.length)return'';return`<div class="li" style="align-items:flex-start"><div class="g"><div>${l.slice(0,12).map(e=>chip(A(e.a))+(e.k==='weight'&&l.length>1?` <span class="sm">${nn(e.kg,e.kg%1?1:0)}</span>`:'')).join(' ')}${l.length>12?' +'+(l.length-12):''}</div><div class="sm" style="margin-top:4px">${t('ev'+l[0].k)} · ${dt(l[0].d)} ${l[0].k==='weight'&&l.length>1?'· kg':'· '+evLine(l[0])}</div></div><button class="btn" data-x="undo" data-i="${i}">${t('undo')}</button></div>`}).join(''):`<p class="mut">${t('none')}</p>`}
+function vWork(){lists();const k=job.k,bulk=job.mode==='bulk',s=x=>[x,t(x)];
+  return`<div class="top"><h1>${t('work')}</h1><div class="row">${['one','bulk'].map(m=>`<button class="btn ${job.mode===m?'p':''}" data-x="mode" data-k="${m}" aria-pressed="${job.mode===m}">${t(m)}</button>`).join('')}</div></div><div class="row" style="margin-bottom:12px">${JOBS.map(x=>`<button class="btn ${x===k?'p':''}" data-x="job" data-k="${x}" aria-pressed="${x===k}">${t('ev'+x)}</button>`).join('')}</div><p class="mut">${t(bulk?(k==='weight'?'bulkw':'bulkh'):'workh')}</p>
+  <div class="grid"><div><form class="card" id="job"><div class="form">${jobFields()}${bulk?(k==='weight'?fld('kg',{t:'number',w:'w'},'',t('samekg')):''):`<label class="w">${t('scan')}<input class="big" name="q" autocomplete="off" autofocus></label>${k==='weight'?`<label class="w">${t('kg')}<input class="big" name="kg" type="number" step="any" inputmode="decimal"></label>`:''}<div class="w" id="hit"></div>`}<button class="btn p w big ${bulk?'stick':''}" id="jgo" style="justify-content:center">${bulk?jobN():t('next')}</button></div></form>
+  ${bulk?'':`<section class="card"><h2>${t('done')}</h2>${logRows()}</section>`}</div>
+  ${bulk?`<div><section class="card"><h2>${t('pickan')}</h2><div class="flt pf"><input type="search" data-j="q" placeholder="${t('search')}" aria-label="${t('search')}" value="${esc(job.f.q)}">${barnFlt(job.f,'data-j')}<select data-j="cls" aria-label="${t('type')}">${opt(['cow','bull','calf'].map(s),job.f.cls,t('type'))}</select><select data-j="rep" aria-label="${t('breeding')}">${opt(['open','bred','preg'].map(s),job.f.rep,t('breeding'))}</select></div><div class="row"><button class="btn" data-x="jall">${t('allshown')}</button><button class="btn" data-x="jnone">${t('clr')}</button></div><div id="jl" class="jl">${jobRows()}</div></section><section class="card"><h2>${t('done')}</h2>${logRows()}</section></div>`:''}</div>`}
+function jobRead(f){const o=read(f);if(!o)return null;const k=job.k,no=(m,e)=>{toast(t(m));if(e)e.focus();return null};
+  if(k==='weight'&&!(o.kg>0))return no('needkg',f.kg);if(k==='treat'&&!o.med)return no('needmed',f.med);if(k==='move'&&!o.barn)return no('needbarn',f.barn);if(k==='note'&&!o.note)return no('neednote',f.note);
+  if(k==='breed'){if(o.m==='ET'){if(!o.embryo)return no('needemb',f.embryo)}else o.embryo=o.donor='';o.due=dueOf(o.m,o.d)}
+  delete o.q;job.d=o.d===today()?'':o.d;const v={...o};delete v.d;delete v.kg;job.v[k]=v;return o}
+function jobPut(o,ids){job.log.unshift(ids.map(a=>put('events',{...o,id:uid(),a,k:job.k}).id))}
+function jobBulkW(f){const o=read(f),ids=jobIds().filter(A);if(!ids.length){toast(t('nosel'));return}
+  const kg=i=>+(job.w[i]||o.kg||0),miss=ids.find(i=>!(kg(i)>0));if(miss){toast(t('nokg')+' '+label(A(miss)));const e=$$('[data-kg]').find(x=>x.dataset.kg===miss);if(e)e.focus();return}
+  job.d=o.d===today()?'':o.d;job.log.unshift(ids.map(a=>put('events',{id:uid(),a,k:'weight',d:o.d,kg:kg(a)}).id));job.w={};jsel.clear();render();toast(`${t('saved')}: ${ids.length} ${t(ids.length===1?'an1':'an')}`)}
+function jobBulk(f){if(job.k==='weight')return jobBulkW(f);const ids=[...jsel].filter(i=>A(i)&&(!FEM.includes(job.k)||A(i).sex==='F'));if(!ids.length){toast(t('nosel'));return}const o=jobRead(f);if(!o)return;jobPut(o,ids);jsel.clear();render();toast(`${t('saved')}: ${ids.length} ${t(ids.length===1?'an1':'an')}`)}
+function find(q){q=norm(q);if(!q)return[];const L=actives();let r=L.filter(a=>norm(a.eid)===q||norm(a.tag)===q||norm(a.name)===q);if(!r.length)r=L.filter(a=>norm(a.tag).includes(q)||norm(a.name).includes(q)).slice(0,8);return r}
+function jobSave(f,a){if(FEM.includes(job.k)&&a.sex!=='F'){toast(label(a)+': '+t('onlyf'));return}const o=jobRead(f);if(!o)return;jobPut(o,[a.id]);render();toast(label(a)+': '+t('saved'));$('#job').q.focus()}
+function repData(){const L=index().list.slice().sort(cmp),k=rep.k,a0=rep.from||'',a1=rep.to||'9';const inR=d=>d&&d>=a0&&d<=a1,N=(x,d)=>x==null||x===''?'':nn(x,d).replace(/[.\u00a0\s](?=\d{3})/g,'');
+  if(k==='inv')return[['tag','name','barn','box','type','sex','breed','birth','age','sire','dam','eid','reg','wcc'],L.filter(a=>a.st==='active').map(a=>[a.tag,a.name,...(l=>[l.barn?t('b'+l.barn):'',l.box.toUpperCase()])(locOf(a)),t(a.cls),t(a.sex),a.breed,dt(a.birth),age(a),label(A(a.sire)),label(A(a.dam)),a.eid,a.reg,a.wcc])];
+  if(k==='rcalv')return[['birth','tag','sex','breed','sire','dam','bdam','con','bw','st'],L.filter(a=>inR(a.birth)).sort((x,y)=>x.birth<y.birth?1:-1).map(a=>[dt(a.birth),a.tag,t(a.sex),a.breed,label(A(a.sire)),label(A(a.dam)),label(A(a.bdam)),t(a.con),a.bw,t(a.st)])];
+  if(k==='rfem')return[['tag','name','breed','age','loc','calved','st','evbreed','method','bullf','embryo','due'],L.filter(a=>a.st==='active'&&a.sex==='F'&&a.cls==='cow').map(a=>{const r=repro(a);return[a.tag,a.name,a.breed,age(a),locTxt(locOf(a)),dt(r.lc),t(r.s),r.b?dt(r.b.d):'',r.b?t(r.b.m):'',r.b?label(A(r.b.bull)):'',r.b?r.b.embryo:'',r.s==='open'?'':dt(r.due)]})];
+  if(k==='rwt')return[['tag','breed','sex','birth','last','date','adg'],L.filter(a=>{const w=lastW(a);return w&&inR(w.d)}).map(a=>{const w=lastW(a);return[a.tag,a.breed,t(a.sex),dt(a.birth),N(w.kg,0),dt(w.d),adg(a)==null?'':N(adg(a),2)]})];
+  if(k==='rtr')return[['date','tag','med','dose','until','note'],Object.values(DB.events).filter(e=>!e.del&&e.k==='treat'&&inR(e.d)&&A(e.a)).sort((x,y)=>x.d<y.d?1:-1).map(e=>[dt(e.d),A(e.a).tag,e.med,e.dose,dt(e.until),e.note])];
+  return[['tag','name','breed','birth','st','exit','cause'],L.filter(a=>(a.st==='dead'||a.st==='sold')&&(!a0&&a1==='9'||inR(a.exit))).sort((x,y)=>(x.exit||'')<(y.exit||'')?1:-1).map(a=>[a.tag,a.name,a.breed,dt(a.birth),t(a.st),dt(a.exit),a.cause])]}
+function vReports(){const[h,r]=repData();return`<div class="top"><h1>${t(rep.k)}</h1><div class="row noprint"><button class="btn" data-x="print">${t('print')}</button><button class="btn p" data-x="csv">${t('csv')}</button></div></div>
+  <div class="form noprint" style="margin-bottom:14px"><label>${t('reports')}<select data-r="k">${opt(['inv','rcalv','rfem','rwt','rtr','rex'].map(k=>[k,t(k)]),rep.k)}</select></label>${['inv','rfem'].includes(rep.k)?'':`<label>${t('from')}<input type="date" data-r="from" value="${esc(rep.from)}"></label><label>${t('to')}<input type="date" data-r="to" value="${esc(rep.to)}"></label>`}</div>
+  <p class="mut sm">${r.length} ${t('rows')}</p><div class="card tw" style="padding:4px 6px"><table><thead><tr>${h.map(x=>`<th>${t(x)}</th>`).join('')}</tr></thead><tbody>${r.map(l=>`<tr>${l.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+const fileBtn=(txt,cls='')=>`<label class="btn ${cls}" style="color:${cls?'var(--card)':'var(--ink)'};font-size:16px">${txt}<input type="file" data-file style="position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0"></label>`;
+function vSettings(){return`<div class="top"><h1>${t('settings')}</h1></div><section class="card"><div class="form"><label>${t('lang')}<select data-s="lang">${opt([['el','Ελληνικά'],['en','English']],DB.set.lang)}</select></label><label>${t('gest')}<input type="number" min="270" max="300" data-s="gest" value="${esc(DB.set.gest)}"></label></div><p class="mut sm">${t('gesth')}</p></section>${vSync()}${vVer()}
+  <section class="card"><h2>${t('bk')}</h2><p class="mut">${t('bkh')}</p><div class="row"><button class="btn p" data-x="backup">${t('bks')}</button>${fileBtn(t('bko'))}</div></section><section class="card"><h2>CattleMax</h2><p class="mut">${t('cmh')}</p>${fileBtn(t('imp'))}</section>${hasUi?'':`<p class="mut sm">Kopadi ${UIV}</p>`}`}
+const vWelcome=()=>`<div class="card empty"><h1>${t('welcome')}</h1><p class="mut" style="max-width:46ch;margin:12px auto 22px">${t('welcomeh')}</p><div class="row" style="justify-content:center">${fileBtn(t('imp'),'p')}${fileBtn(t('bko'))}<button class="btn" data-x="addA">${t('empty')}</button>${canNet()||srv?`<a class="btn" href="#/settings">${t('sync')}</a>`:''}</div><p style="margin-top:26px"><button class="btn" data-x="lang">${DB.set.lang==='en'?'Ελληνικά':'English'}</button></p></div>`;
+function render(){const h=location.hash.slice(2).split('/'),p=h[0]||'today';document.documentElement.lang=DB.set.lang;
+  const ic='<svg width="24" height="28" viewBox="0 0 24 28" aria-hidden="true"><path d="M9 1h6v5h4a4 4 0 0 1 4 4v9c0 5-5 8-11 8S1 24 1 19v-9a4 4 0 0 1 4-4h4z" fill="#f8cb2e"/><circle cx="12" cy="5" r="1.8" fill="#15191c"/><path d="M8 12v10M8 17.5l7-5.5M10.5 16l5 6" stroke="#15191c" stroke-width="2.4" fill="none"/></svg>';
+  $('header').innerHTML=`<a class="logo" href="#/today">${ic}Kopadi</a><nav>${['today','herd','breeding','work','reports'].map(k=>`<a href="#/${k}" class="${p===k||(k==='herd'&&p==='a')?'on':''}">${t(k)}</a>`).join('')}</nav><a class="gear" href="#/settings" aria-label="${t('settings')}" style="position:relative">${cfg.code?'<i id="dot"></i>':''}<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></a>`;
+  $('main').innerHTML=!index().list.length&&p!=='settings'?vWelcome():p==='herd'?vHerd():p==='a'?vAnimal(decodeURIComponent(h[1]||'')):p==='breeding'?vBreeding():p==='work'?vWork():p==='reports'?vReports():p==='settings'?vSettings():vToday();dot()}
+// ---------- actions ----------
+async function openFile(f){try{const b=await f.arrayBuffer(),u=new Uint8Array(b);if(u[0]===0x50&&u[1]===0x4b){const r=importCM(await unzip(b));toast(`${t('imported')}: ${r.animals} · ${r.events} ${t('evn')} · ${r.updated} ${t('updn')}`)}
+  else{const r=merge(JSON.parse(new TextDecoder().decode(b)));toast(`+${r.add} · ${r.upd} ${t('updn')}`)}await flush();location.hash='#/today';render()}catch(e){console.error(e);toast(t('badf'))}}
+const jref=()=>{$('#jl').innerHTML=jobRows();$('#jgo').textContent=jobN()};
+const S1=(a,v)=>async()=>{try{srv=await kSrv(a,v)}catch(e){toast(String(e.message).slice(0,120))}render()};
+const pubPoll=async()=>{for(let i=0;i<320;i++){await new Promise(r=>setTimeout(r,2000));const o=JSON.stringify(srv);srv=await kSrv('get');if(location.hash==='#/settings'&&JSON.stringify(srv)!==o)render();if(!srv.pubWait&&(srv.pubOk||srv.pubErr))return}};
+const X={feed:()=>checkFeed(true),updgo:()=>applyUi(true),pane:d=>kSrv('pane',d.k),pwcheck:S1('power'),pubon:async()=>{await S1('pub',true)();pubPoll()},puboff:S1('pub',false),pubtest:S1('pubtest'),sync:()=>syncNow(true),disc:()=>{cfg={};st={ok:null,msg:''};saveCfg();render()},srvon:S1('on',true),srvoff:S1('on',false),bkdir:S1('dir'),bknow:S1('backup'),newcode:(d,b)=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent=t('newcodeq');return}S1('code')()},addA:()=>animalForm(),editA:d=>animalForm(A(d.id)),ev:d=>eventForm(d.k,[d.id]),evsel:d=>{const l=[...sel].filter(i=>!FEM.includes(d.k)||A(i).sex==='F');l.length?eventForm(d.k,l):toast(t('onlyf'))},evedit:d=>{const e=DB.events[d.id];eventForm(e.k,[e.a],e)},calve:d=>calvingForm(A(d.id)),
+  mkopen:d=>{put('events',{id:uid(),a:d.id,k:'preg',d:today(),res:'open'});render();toast(t('saved'))},selnone:()=>{sel.clear();render()},job:d=>{job.k=d.k;if(FEM.includes(d.k))for(const i of jsel)if(A(i).sex!=='F')jsel.delete(i);render()},mode:d=>{job.mode=d.k;render()},undo:d=>{for(const i of job.log.splice(+d.i,1)[0])drop('events',i);render();toast(t('deleted'))},
+  jall:()=>{for(const a of jobList())jsel.add(a.id);jref()},jnone:()=>{jsel.clear();job.w={};jref()},
+  print:()=>Host.print(),csv:()=>{const[h,r]=repData();Host.file(`kopadi-${rep.k}-${today()}.csv`,toCSV([h.map(t),...r]),'text/csv')},backup:()=>Host.file(`kopadi-${today()}.json`,JSON.stringify(DB),'application/json'),
+  lang:()=>{DB.set.lang=DB.set.lang==='en'?'el':'en';onChange();render()},close:()=>$('#dlg').close(),del:(d,b)=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent=t('delq');return}onDel();$('#dlg').close();render();toast(t('deleted'))},
+  pickj:d=>jobSave($('#job'),A(d.id))};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b&&X[b.dataset.x]){X[b.dataset.x](b.dataset,b);return}
+  if(b&&b.dataset.x==='selall'){for(const a of herdRows())b.checked?sel.add(a.id):sel.delete(a.id);const c=b.checked;$('#hl').innerHTML=herdTable();$('[data-x=selall]').checked=c;return}
+  const js=e.target.closest('[data-jsel]');if(js){js.checked?jsel.add(js.dataset.jsel):jsel.delete(js.dataset.jsel);$('#jgo').textContent=jobN();return}
+  const s=e.target.closest('[data-sel]');if(s){s.checked?sel.add(s.dataset.sel):sel.delete(s.dataset.sel);const o=$('.sel');if(o)o.remove();$('#hl').insertAdjacentHTML('beforeend',selBar());return}
+  const r=e.target.closest('tr[data-go]');if(r&&!e.target.closest('a,input')&&e.target.cellIndex!==0)location.hash='#/a/'+r.dataset.go});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.id==='mate')return;if(f.id==='pair'){pair(f);return}
+  if(f.id==='job'){if(!f.q)return jobBulk(f);const l=find(f.q.value);if(!l.length){toast(t('nf'));f.q.select();return}
+    if(job.k==='weight'&&!f.kg.value&&document.activeElement===f.q&&l.length===1){f.kg.focus();$('#hit').innerHTML=li(l[0],esc(l[0].breed||'')+' '+age(l[0]));return}
+    const q=norm(f.q.value),ex=l.filter(a=>norm(a.tag)===q||norm(a.eid)===q||norm(a.name)===q);
+    if(l.length===1&&ex.length===1)return jobSave(f,l[0]);$('#hit').innerHTML=`<p>${t('many')}</p>`+l.map(a=>li(a,`${esc(a.breed||'')} ${dt(a.birth)}`,'',`<button type="button" class="btn" data-x="pickj" data-id="${esc(a.id)}">${t('next')}</button>`)).join('');return}
+  const o=read(f);if(!o||onSubmit(o)===false)return;$('#dlg').close();render();toast(t('saved'))});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.kg){e.preventDefault();const l=$$('[data-kg]'),n=l[l.indexOf(e.target)+1];n?n.focus():$('#jgo').focus()}});
+document.addEventListener('input',e=>{const x=e.target;const fx=(k,f)=>{f[k]=x.value;if(k==='barn'){f.box='';const b=x.nextElementSibling,l=boxesOf(x.value==='none'?'':x.value);b.innerHTML=opt(l.map(y=>[y,'Box '+y.toUpperCase()]),'',t('box'));b.disabled=!l.length}};
+  if(x.dataset.f){fx(x.dataset.f,flt);$('#hl').innerHTML=herdTable()}if(x.dataset.j){fx(x.dataset.j,job.f);$('#jl').innerHTML=jobRows()}
+  if(x.dataset.kg){x.value>0?job.w[x.dataset.kg]=+x.value:delete job.w[x.dataset.kg];$('#jgo').textContent=jobN()}
+  if(x.form&&x.name==='barn'){x.form.box.innerHTML=boxOpts(x.value,'');x.form.box.disabled=!x.value}
+  if(x.form&&x.name==='m'&&x.form.embryo){const et=x.value==='ET';for(const d of $$('[data-et]',x.form))d.hidden=!et;$('[data-bl]',x.form).firstChild.data=t(et?'esire':'bullf')}
+  if(x.form&&x.form.id==='mate'){mt[x.name]=pickMap.get(x.value)||'';$('#mres').innerHTML=mateRes()}});
+document.addEventListener('change',e=>{const x=e.target;if('login'in x.dataset){S1('login',x.checked)();return}if('lock'in x.dataset){S1('lock',x.checked)();return}if('upd'in x.dataset){if(x.files[0])x.files[0].text().then(s=>takeUi(s,1));x.value='';return}if(x.dataset.r){rep[x.dataset.r]=x.value;render()}if(x.dataset.s){DB.set[x.dataset.s]=x.dataset.s==='gest'?Math.min(300,Math.max(270,+x.value||285)):x.value;if(x.dataset.s==='gest')DB.set.u=Date.now();IX=null;onChange();render()}if('file'in x.dataset&&x.files[0]){openFile(x.files[0]);x.value=''}});
+addEventListener('hashchange',()=>{if($('#dlg').open)$('#dlg').close();render();scrollTo(0,0)});
+(async()=>{let bad=false;try{const s=await Host.load();if(s){const d=JSON.parse(s);DB={...emptyDB(),...d,set:{...emptyDB().set,...d.set}}}}catch(e){bad=true}ready=!bad;render();if(!bad){loadSrv();syncNow();if(hasUi)setTimeout(async()=>{await shellUi('ok',UIB);const k='kopadi-ver',o=localStorage.getItem(k);localStorage.setItem(k,UIV);if(o&&o!==UIV)toast(t('updd')+' '+UIV)},1500)}if(bad){onChange=()=>{};document.querySelector('main').innerHTML='<p class="card">'+t('badf')+'</p>'}})();
+</script></body></html>
